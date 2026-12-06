@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北大高数A（一）期末真题集 2022–2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f7f8fa;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;
+  --brand:#8c1515;--brand2:#a52a2a;--gold:#b45309;--chip:#f1f5f9;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+header.hero{background:linear-gradient(135deg,#8c1515,#5c0a0a);color:#fff;border-radius:16px;padding:34px 30px;margin-bottom:22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+header.hero p{margin:4px 0;font-size:14px;opacity:.92}
+.src{margin-top:14px;font-size:12.5px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px}
+.src b{color:#ffd9a0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;color:var(--muted);transition:.15s}
+.tab:hover{border-color:var(--brand);color:var(--brand)}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.filters h3{margin:2px 0 8px;font-size:14px;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fchip{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:#334155}
+.fchip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.fchip .cnt{opacity:.65;font-size:11px}
+section.stats{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:22px}
+section.stats h2{margin:0 0 4px;font-size:18px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:12px}
+@media(max-width:760px){.statgrid{grid-template-columns:1fr}}
+.bar{margin:9px 0}
+.bar .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.bar .track{background:#eef1f5;border-radius:6px;height:14px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,#a52a2a,#8c1515);border-radius:6px;min-width:2px}
+.bar.gold .fill{background:linear-gradient(90deg,#f59e0b,#b45309)}
+h2.sec{font-size:20px;margin:34px 0 12px;border-left:5px solid var(--brand);padding-left:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card.dim{opacity:.35;filter:grayscale(.6)}
+.phead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:8px}
+.pno{font-size:17px;font-weight:700;color:var(--brand)}
+.ppts{font-size:12.5px;color:var(--muted)}
+.stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+.badge{display:inline-block;font-size:11.5px;border-radius:6px;padding:2px 8px;margin-right:6px;background:#fdf2f2;color:var(--brand);border:1px solid #f3d4d4}
+.badge.g{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+.badge.y{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.stmt{margin:8px 0 4px}
+.caveat{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px dashed #fcd34d;border-radius:8px;padding:8px 12px;margin:10px 0}
+button.sol{margin:12px 0 4px;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:8px 18px;font-size:14px;cursor:pointer;color:#334155;transition:.15s}
+button.sol:hover{border-color:var(--brand);color:var(--brand)}
+button.sol.open{background:var(--brand);color:#fff;border-color:var(--brand)}
+.solbox{display:none;border-top:1px dashed var(--line);margin-top:12px;padding-top:14px}
+.solbox.show{display:block}
+.solbox h4{margin:14px 0 6px;font-size:14px;color:var(--brand);font-weight:700}
+.solbox h4:first-child{margin-top:0}
+.methods .m{display:inline-block;font-size:12.5px;background:#eef2ff;color:#3730a3;border:1px solid #dbe2ff;border-radius:7px;padding:3px 10px;margin:0 6px 6px 0}
+.footnote{font-size:12.5px;color:var(--muted);margin-top:6px}
+footer{margin-top:40px;font-size:12.5px;color:var(--muted);text-align:center}
+.method-list .mi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.method-list .mi b{color:var(--brand)}
+.method-list .mi .ref{font-size:12.5px;color:var(--muted)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>北京大学 高等数学（A）（一）期末真题集</h1>
+<p>2022–2023 至 2025–2026 学年 · 每题附难度星级、详细解答、方法归纳、数学分析对应与教材章节定位</p>
+<p>教材对照：《高等数学（第三版）》上册，李忠、周建莹，北京大学出版社</p>
+<div class="src">
+<b>来源与体例说明</b>：
+2023–2024、2024–2025 为官方「试题与参考答案」卷；2022–2023 为同学课后收集版（题量与顺序未必与真实试卷一致，另有一道手写解答中的直线/平面题未见于试卷，未收录）；2025–2026 目前仅有考点骨架（公式缺失），如实标注、不臆造。解答系依据参考答案思路重新撰写，非原文誊录。试卷来源：GitHub 仓库 flower418/Advanced_Mathematics_A。
+</div>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="filters" id="filters">
+<h3>考点章节筛选（统计口径：每小问计 1 次）</h3>
+<div class="chips" id="chChips"></div>
+<h3 style="margin-top:12px">难度筛选</h3>
+<div class="chips" id="stChips"></div>
+</div>
+
+<section class="stats" id="stats"></section>
+<h2 class="sec">试题与解答</h2>
+<div id="problems"></div>
+<h2 class="sec">方法思路总览</h2>
+<div id="methods" class="method-list"></div>
+<footer>由 Qoder 整理生成 · 仅供学习参考 · 题目版权归北京大学所有</footer>
+</div>
+
+<script>
+const CH={
+ch1:"第一章 函数与极限",ch2:"第二章 微积分的基本概念",ch3:"第三章 积分的计算及应用",
+ch4:"第四章 微分中值定理与泰勒公式",ch5:"第五章 向量代数与空间解析几何",ch6:"第六章 多元函数微分学"};
+const SAFENOTE="北京大学数学科学学院《数学分析》课程（伍胜健《数学分析》第一册等）中，下列方法均为标准内容或经典习题：";
+
+const DATA={years:[
+{
+id:"y2425",label:"2024–2025 学年",date:"2025 年 1 月 2 日",tag:"官方试题+参考答案",official:true,
+note:"共 9 题，满分 100。第 5 题只要求写出结果。",
+problems:[
+{no:"1",pts:11,stars:3,parts:[{ch:"ch6"}],
+statement:String.raw`求 \[\lim_{(x,y)\to(0,0)}\,(x^2+y^2)^{x^2}.\]`,
+analysis:String.raw`幂指型多元极限：写成 \(e^{x^2\ln(x^2+y^2)}\)，极坐标后对指数做绝对值估计。\(\ln(x^2+y^2)<0\)，不能直接用 \(x^2\le x^2+y^2\) 放缩（不等号会反向），必须加绝对值。`,
+solution:String.raw`答案：\(1\)。
+记 \(r=\sqrt{x^2+y^2}\)，取极坐标 \(x=r\cos\theta,\ y=r\sin\theta\)，则
+\[(x^2+y^2)^{x^2}=e^{\,2r^2\cos^2\theta\,\ln r}.\]
+由于 \(0\le\cos^2\theta\le1\)，
+\[\big|2r^2\cos^2\theta\ln r\big|\le 2r^2\,|\ln r|\xrightarrow{r\to0^+}0,\]
+故指数趋于 \(0\)，原极限 \(=e^0=1\)。
+<strong>易错点</strong>：由 \(\ln(x^2+y^2)<0\)，\(x^2\ln(x^2+y^2)\le (x^2+y^2)\ln(x^2+y^2)\) 不成立（两边同乘负数不等号反向）；正确做法是先取绝对值再控制。`,
+methods:["极坐标估计（多元幂指型极限）"],
+safen:"多元极限的 \(e\) 化与极坐标绝对值控制，见数分多元函数极限一节及谢惠民《习题课讲义》对应章节。"},
+{no:"2",pts:11,stars:3,parts:[{ch:"ch1"}],
+statement:String.raw`求 \[\lim_{x\to+\infty}\left(\frac{\pi}{2}-\arctan x\right)^{1/\ln x}.\]`,
+analysis:String.raw`\(0^0\) 型幂指极限：取对数化商，利用恒等式 \(\frac\pi2-\arctan x=\arctan\frac1x\sim\frac1x\)。`,
+solution:String.raw`答案：\(e^{-1}\)。
+对 \(x>0\) 有 \(\frac\pi2-\arctan x=\arctan\frac1x\)，而当 \(x\to+\infty\) 时 \(\arctan\frac1x\sim\frac1x\)，故
+\[\ln\left(\frac\pi2-\arctan x\right)=\ln\frac1x+\ln\frac{\arctan(1/x)}{1/x}=-\ln x+o(1),\]
+于是
+\[\ln L=\frac{-\ln x+o(1)}{\ln x}\to -1,\qquad L=e^{-1}.\]
+（也可对 \(\frac{\ln(\pi/2-\arctan x)}{\ln x}\) 用洛必达法则。）`,
+methods:["幂指型取对数","等价无穷小（arctan 恒等式）"],
+safen:"一元函数极限的 \(0^0\) 型处理是数分基本功；\(\arctan x+\arctan\frac1x=\frac\pi2\) 的恒等式用法见裴礼文极限章节同类题。"},
+{no:"3",pts:11,stars:3,parts:[{ch:"ch4"}],
+statement:String.raw`将 \(f(x)=\cos 2x\cdot\ln(1+x)\) 在 \(x=0\) 处展开为带 Peano 余项的泰勒公式（展至 \(x^4\) 项）。`,
+analysis:String.raw`利用两个已知标准展开相乘，逐次收集同幂次系数（本题即课本例题）。`,
+solution:String.raw`答案：\(\cos 2x\ln(1+x)=x-\dfrac{x^2}2-\dfrac{5x^3}3+\dfrac{3x^4}4+o(x^4)\)。
+\[\cos 2x=1-\frac{(2x)^2}{2!}+\frac{(2x)^4}{4!}+o(x^4)=1-2x^2+\frac23x^4+o(x^4),\]
+\[\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+o(x^4).\]
+相乘收集系数：
+\(x^1\)：\(1\cdot x\)；\(x^2\)：\(-\frac12\)；\(x^3\)：\(\frac13-2=-\frac53\)；\(x^4\)：\(-\frac14+(-2)(-\frac12)=\frac34\)。故得上式。`,
+methods:["标准泰勒展开的乘法"],
+safen:"泰勒公式乘法是数分泰勒公式一节的基本功（伍胜健第一册；本题即李忠《高等数学》上册例题）。"},
+{no:"4",pts:12,stars:3,parts:[{ch:"ch4"}],
+statement:String.raw`设 \(f\in C^2[a,b]\)，\(f(a)=f(b)=0\)，且存在 \(c\in(a,b)\) 使 \(f(c)>0\)。证明：存在 \(\xi\in(a,b)\)，使得 \(f''(\xi)<0\)。`,
+analysis:String.raw`两次拉格朗日中值定理级联：先把 \(f(c)\) 转化为两个区间上导数的取值（一正一负），再对 \(f'\) 用一次中值定理。`,
+solution:String.raw`在 \([a,c]\) 上用拉格朗日中值定理：存在 \(\xi_1\in(a,c)\)，
+\[f'(\xi_1)=\frac{f(c)-f(a)}{c-a}=\frac{f(c)}{c-a}>0.\]
+在 \([c,b]\) 上同理：存在 \(\xi_2\in(c,b)\)，
+\[f'(\xi_2)=\frac{f(b)-f(c)}{b-c}=-\frac{f(c)}{b-c}<0.\]
+再在 \([\xi_1,\xi_2]\) 上对 \(f'\) 用拉格朗日中值定理：存在 \(\xi\in(\xi_1,\xi_2)\subset(a,b)\)，
+\[f''(\xi)=\frac{f'(\xi_2)-f'(\xi_1)}{\xi_2-\xi_1}<0.\qquad\blacksquare\]
+（另一思路：对 \(a,c,b\) 三点做带 Lagrange 余项的泰勒展开后相加，即 2022–2023 年第 3 题的对称中点版。）`,
+methods:["拉格朗日中值定理（两次级联）","三点泰勒展开（备选）"],
+safen:"微分中值定理的经典级联题型，见裴礼文《数学分析中的典型问题与方法》微分中值定理一节。与 2022–2023 年第 3 题同型。"},
+{no:"5",pts:10,stars:2,parts:[{label:"(1)",ch:"ch5"},{label:"(2)",ch:"ch5"},{label:"(3)",ch:"ch5"}],
+statement:String.raw`（只要结果）
+(1) 写出点 \(P_0\) 到过点 \(P_1\)、法向量为 \(\vec n\) 的平面的距离公式；
+(2) 写出点 \(P_0\) 到过点 \(P_1\)、方向向量为 \(\vec\tau\) 的直线的距离公式；
+(3) 写出两条异面直线（分别过点 \(P_1,P_2\)，方向向量 \(\vec\tau_1,\vec\tau_2\)）的距离公式。`,
+analysis:String.raw`三个距离公式统一的思想：距离 = 向量在「垂直方向」上投影的长度。`,
+solution:String.raw`\[(1)\ d=\frac{\big|\overrightarrow{P_0P_1}\cdot\vec n\big|}{|\vec n|},\qquad
+(2)\ d=\frac{\big|\overrightarrow{P_0P_1}\times\vec\tau\big|}{|\vec\tau|},\qquad
+(3)\ d=\frac{\big|\overrightarrow{P_1P_2}\cdot(\vec\tau_1\times\vec\tau_2)\big|}{\big|\vec\tau_1\times\vec\tau_2\big|}.\]
+几何意义：(1) 把 \(\overrightarrow{P_0P_1}\) 投影到法向；(2) 叉积给出以 \(\overrightarrow{P_0P_1},\vec\tau\) 为邻边的平行四边形面积，除以底 \(|\vec\tau|\) 得高；(3) 公垂方向为 \(\vec\tau_1\times\vec\tau_2\)，把连接向量投影上去。
+出处：课本 5.3 节例 2、第五章总练习题第 8、10 题。`,
+methods:["投影与叉积的几何意义（距离公式）"],
+safen:"向量代数的基本应用，数分教材向量代数章节同样推导过这些公式。"},
+{no:"6",pts:10,stars:3,parts:[{ch:"ch6"}],
+statement:String.raw`设 \[f(x,y)=\begin{cases}y\,\arctan\dfrac{1}{\sqrt{x^2+y^2}},&(x,y)\ne(0,0),\\[4pt]0,&(x,y)=(0,0),\end{cases}\] 讨论 \(f\) 在 \((0,0)\) 处的可微性。`,
+analysis:String.raw`按定义验证：先求两个偏导，再估计 \(\frac{\Delta f-f_x(0,0)x-f_y(0,0)y}{\sqrt{x^2+y^2}}\)。核心不等式 \(\arctan u\le u\)。`,
+solution:String.raw`结论：<strong>可微</strong>，且 \(\mathrm df(0,0)=\frac\pi2\,\mathrm dy\)。
+先求偏导：
+\[f_x'(0,0)=\lim_{x\to0}\frac{f(x,0)-0}{x}=0,\qquad
+f_y'(0,0)=\lim_{y\to0}\frac{f(0,y)-0}{y}=\lim_{y\to0}\arctan\frac1{|y|}=\frac\pi2.\]
+于是
+\[\frac{f(x,y)-f(0,0)-f_x'x-f_y'y}{\sqrt{x^2+y^2}}
+=\frac{y\big[\arctan\frac1{\sqrt{x^2+y^2}}-\frac\pi2\big]}{\sqrt{x^2+y^2}}.\]
+由 \(\arctan u\le u\)（\(u\ge0\)），
+\[\Big|\arctan\frac1{\sqrt{x^2+y^2}}-\frac\pi2\Big|=\arctan\sqrt{x^2+y^2}\le\sqrt{x^2+y^2},\]
+故上式的绝对值 \(\le\frac{|y|\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}=|y|\to0\)。可微性得证。`,
+methods:["可微性的定义验证","不等式 arctan u ≤ u"],
+safen:"按定义讨论多元可微性是数分多元微分学的标准考法（谢惠民、裴礼文均有同型题）。"},
+{no:"7",pts:10,stars:4,parts:[{label:"(1)",ch:"ch6"},{label:"(2)",ch:"ch6"},{label:"(3)",ch:"ch6"}],
+statement:String.raw`设 \(f(x,y)=\dfrac{2xy^3}{x^2+y^4}\)（\((x,y)\ne(0,0)\)），\(f(0,0)=0\)。
+(1) 证明 \(f\) 在 \((0,0)\) 处沿任意方向 \(\vec\ell=(\cos\alpha,\sin\alpha)\) 的方向导数存在，并求之；
+(2) 若 \((0,0)\) 是 \(f\) 的极小值点，问 \(f\) 在 \((0,0)\) 处沿任一方向的方向导数是否一定为 \(0\)？说明理由；
+(3) 反之，若 \(f\) 在 \((0,0)\) 处沿任一方向的方向导数都为 \(0\)，\((0,0)\) 是否一定为极小值点？证明或举反例。`,
+analysis:String.raw`(1) 只能用定义（\((0,0)\) 处 \(f\) 不可微，梯度点积公式失效）；(2) 化归为一元截痕 \(h(t)=f(t\vec\ell)\) 的费马定理；(3) 反例 \(g(x,y)=x^3\)。`,
+solution:String.raw`(1) 按定义：
+\[\frac{\partial f}{\partial\vec\ell}\Big|_{(0,0)}=\lim_{t\to0^+}\frac{f(t\cos\alpha,t\sin\alpha)-0}{t}
+=\lim_{t\to0^+}\frac{2t^2\cos\alpha\sin^3\alpha}{1+t^2\sin^4\alpha}=0.\]
+方向导数存在且恒为 \(0\)。
+<strong>注意</strong>：\(f\) 在 \((0,0)\) 不可微（沿 \(y^2=x\) 有 \(f(x,\sqrt x)=\frac{2x^{2.5}}{2x^2}=\sqrt x\)，与 \(\frac{f}{\sqrt{x^2+y^2}}\sim\frac12\) 同阶不趋于 \(f_x,f_y\) 线性主部），故「方向导数=梯度·方向」的公式不可用，必须回归定义。
+(2) <strong>是</strong>。令 \(h(t)=f(t\cos\alpha,t\sin\alpha)\)。若 \((0,0)\) 为极小值点，则 \(h\) 在 \(t=0\) 处取（局部）极小；方向导数即 \(h\) 在 \(0\) 处的导数，由一元函数费马定理，只要它存在必为 \(0\)。
+(3) <strong>否</strong>。反例 \(g(x,y)=x^3\)：沿任意方向 \(\vec\ell\)，\(h(t)=t^3\cos^3\alpha\)，\(h'(0)=0\)，即一切方向导数均为 \(0\)；但 \(g\) 在 \((0,0)\) 附近变号（\(x>0\) 时正、\(x<0\) 时负），故 \((0,0)\) 不是极小值点。`,
+methods:["方向导数的定义（不可微点不能用梯度）","一元截痕化归 + 费马定理","反例构造"],
+safen:"方向导数与可微性、极值的关系是数分多元微分学的重要辨析点（谢惠民《习题课讲义》多元部分有专门讨论）。"},
+{no:"8",pts:15,stars:4,parts:[{ch:"ch6"}],
+statement:String.raw`设方程 \[(x^2+y^2)z+\ln z+2(x+y+1)=0\] 确定隐函数 \(z=z(x,y)\)，求 \(z\) 的极值。`,
+analysis:String.raw`隐函数极值：驻点条件 \(z_x=z_y=0\ \Leftrightarrow\ F_x=F_y=0\)；解的唯一性用函数单调性论证；二阶导用隐函数求导后对驻点化简。`,
+solution:String.raw`令 \(F=(x^2+y^2)z+\ln z+2(x+y+1)\)，则
+\[z_x=-\frac{F_x}{F_z}=-\frac{2xz+2}{x^2+y^2+1/z},\qquad z_y=-\frac{2yz+2}{x^2+y^2+1/z}.\]
+<strong>驻点</strong>：\(z_x=z_y=0\iff xz=yz=-1\iff x=y=-1/z\)。代入方程：
+\[\frac{2}{z^2}\,z+\ln z+2\Big(1-\frac2z\Big)=0\iff\varphi(z):=\ln z-\frac2z+2=0.\]
+\(z=1\) 是解（\(\varphi(1)=0\)）。由 \(\varphi'(z)=\frac1z+\frac2{z^2}>0\) 且 \(\varphi(0^+)=-\infty,\ \varphi(+\infty)=+\infty\)，解唯一。故唯一驻点 \((x,y)=(-1,-1),\ z=1\)。
+<strong>二阶判别</strong>：在驻点处 \(z_x=z_y=0,\ x^2+y^2+1/z=3\)。对 \(z_x\) 的表达式再求导（驻点处分子为零，交叉项消失）：
+\[A=z_{xx}=-\frac{2z}{3}\Big|_{z=1}=-\frac23,\qquad B=z_{xy}=0,\qquad C=z_{yy}=-\frac23.\]
+\(AC-B^2=\frac49>0\) 且 \(A<0\)，故 \(z\) 在 \((-1,-1)\) 取<strong>极大值 \(1\)</strong>。`,
+methods:["隐函数极值（驻点=F_x=F_y=0）","二阶判别法 AC−B²","单调性论证解的唯一性"],
+safen:"隐函数与极值的综合题，数分多元微分学的常规压轴题型（裴礼文有同类）。"},
+{no:"9",pts:10,stars:5,parts:[{ch:"ch4"}],
+statement:String.raw`设 \(f\in C^2[a,b]\)，\(f(a)=f(b)=f'(a)=f'(b)=0\)，且对一切 \(x\in[a,b]\) 有 \(|f''(x)|\le M\)。证明：\(|f(x)|\le\dfrac{M(b-a)^2}{16}\)。`,
+analysis:String.raw`在最大值点 \(c\) 用费马定理得 \(f'(c)=0\)；在 \([a,c]\) 上由 \(f'(a)=f'(c)=0\) 双向控制 \(|f'|\le M\min\{t-a,c-t\}\)，积分得 \(M/4\) 因子（若只用单侧泰勒只能得 \(M/2\)，差一个 2 倍）。`,
+solution:String.raw`设 \(|f|\) 在 \(c\in[a,b]\) 取到最大值。若 \(f\equiv0\) 平凡；否则由 \(f(a)=f(b)=0\) 知 \(c\in(a,b)\)，由费马定理 \(f'(c)=0\)。
+对 \(t\in[a,c]\)：由 \(f'(a)=0\) 与拉格朗日中值定理，\(|f'(t)-f'(a)|\le M(t-a)\)；由 \(f'(c)=0\) 同理 \(|f'(t)-f'(c)|\le M(c-t)\)。故
+\[|f'(t)|\le M\min\{t-a,\ c-t\}.\]
+于是
+\[|f(c)|=\Big|\int_a^c f'(t)\,\mathrm dt\Big|\le\int_a^c M\min\{t-a,c-t\}\,\mathrm dt=\frac{M(c-a)^2}{4}.\]
+对称地，在 \([c,b]\) 上用 \(f'(c)=f'(b)=0\) 得 \(|f(c)|\le\frac{M(b-c)^2}4\)。因此
+\[|f(c)|\le\frac M4\min\{(c-a)^2,(b-c)^2\}\le\frac M4\cdot\Big(\frac{b-a}2\Big)^2=\frac{M(b-a)^2}{16}.\qquad\blacksquare\]
+（常数 \(\frac1{16}\) 是最优的：取 \(c\) 为中点、\(f''\) 在四个四等分区间上依次取 \(+M,-M,-M,+M\) 的折线型函数即可取等。对比：若只假设 \(f(a)=f(b)=0\)，最好的界是 \(\frac{M(b-a)^2}8\)。）`,
+methods:["最值点+费马定理","导数的双侧 MVT 控制（|f′|≤M·min）","积分估计与最优常数"],
+safen:"「二阶导数界控制函数界」是数分经典估计题（谢惠民、裴礼文均收录同型题及更一般的最优常数讨论）。"}
+]},
+{
+id:"y2324",label:"2023–2024 学年",date:"2024 年 1 月 4 日",tag:"官方试题+参考答案",official:true,
+note:"共 5 大题，每题 20 分，满分 100。试卷中文经 PDF 提取存在乱码，题目文字已据版面核对转写。",
+problems:[
+{no:"一 1.1",pts:20,stars:3,parts:[{label:"1.1",ch:"ch4"}],
+statement:String.raw`求 \[\lim_{x\to0}\frac{(1+x)^{1/x}-e}{x}.\]`,
+analysis:String.raw`幂指型展开：\((1+x)^{1/x}=e^{\ln(1+x)/x}\)，对指数用 \(\ln(1+x)=x-\frac{x^2}2+o(x^2)\)，再展开 \(e^{u}\)。`,
+solution:String.raw`答案：\(-\dfrac e2\)。
+\[\frac{\ln(1+x)}x=1-\frac x2+O(x^2),\qquad (1+x)^{1/x}=e\cdot e^{-x/2+O(x^2)}=e\Big(1-\frac x2+o(x)\Big).\]
+于是
+\[\frac{(1+x)^{1/x}-e}{x}=\frac{e\big({-\frac x2+o(x)}\big)}{x}\to-\frac e2.\]
+（洛必达亦可：分子导数为 \((1+x)^{1/x}\cdot\frac{x/(1+x)-\ln(1+x)}{x^2}\)，其中 \(\frac{x/(1+x)-\ln(1+x)}{x^2}\to-\frac12\)。）`,
+methods:["泰勒展开求极限","幂指型 e 化"],
+safen:"泰勒公式求极限是数分的招牌技巧（伍胜健第一册泰勒公式一节；谢惠民、裴礼文均以此为重头内容）。"},
+{no:"一 1.2",pts:20,stars:4,parts:[{label:"1.2",ch:"ch4"}],
+statement:String.raw`设 \(f\) 在 \(0\) 的邻域内有 \(n+1\) 阶连续导数，且 \(f(0)=f'(0)=\cdots=f^{(n-1)}(0)=0,\ f^{(n)}(0)=a\)。求
+\[\lim_{x\to0}\frac{f(e^x-1)-f(x)}{x^{n+1}}.\]`,
+analysis:String.raw`高阶展开差：\(f(t)=\frac a{n!}t^n+\frac{f^{(n+1)}(0)}{(n+1)!}t^{n+1}+o(t^{n+1})\)，关键是复合展开 \((e^x-1)^n=x^n+\frac n2x^{n+1}+o(x^{n+1})\)；\(t^{n+1}\) 项相减后自动降阶，只剩 \(n\) 次项的差。`,
+solution:String.raw`答案：\(\dfrac{a}{2\,(n-1)!}\)。
+由 \(C^{n+1}\) 假设可展开到 \(n+1\) 项（Peano 余项）：
+\[f(t)=\frac a{n!}t^n+\frac{f^{(n+1)}(0)}{(n+1)!}t^{n+1}+o(t^{n+1}).\]
+又 \(e^x-1=x+\frac{x^2}2+o(x^2)\)，故
+\[(e^x-1)^n=x^n\Big(1+\frac x2+o(x)\Big)^n=x^n+\frac n2x^{n+1}+o(x^{n+1}),\qquad
+(e^x-1)^{n+1}=x^{n+1}+o(x^{n+1}).\]
+代入：
+\[f(e^x-1)-f(x)=\frac a{n!}\Big[(e^x-1)^n-x^n\Big]+\frac{f^{(n+1)}(0)}{(n+1)!}\Big[(e^x-1)^{n+1}-x^{n+1}\Big]+o(x^{n+1})\]
+\[=\frac a{n!}\cdot\frac n2x^{n+1}+o(x^{n+1}),\]
+故极限 \(=\dfrac{na}{2\,n!}=\dfrac{a}{2\,(n-1)!}\)。`,
+methods:["高阶泰勒展开（Peano 余项）","复合展开与阶数管理"],
+safen:"「差的高阶展开」是数分极限部分经典难题类型（谢惠民习题课讲义、裴礼文第一章/泰勒公式部分均有同类）。"},
+{no:"二 2.1",pts:20,stars:4,parts:[{label:"2.1",ch:"ch6"}],
+statement:String.raw`设 \(F\in C^2\)，方程 \(F(x-z,\ y-z)=0\) 确定隐函数 \(z=z(x,y)\)。求 \(z_{xx}+z_{xy}+z_{yx}+z_{yy}\)。`,
+analysis:String.raw`先建立结构关系再求高阶导：对一阶隐函数求导的结果配凑出 \(z_x+z_y=1\)，对它分别关于 \(x,y\) 求导后相加即得，无需硬算二阶导表达式。`,
+solution:String.raw`答案：\(0\)。
+记 \(u=x-z,\ v=y-z\)。对 \(x\) 求偏导（\(z\) 视为 \(z(x,y)\)）：
+\[F_1'(u,v)(1-z_x)+F_2'(u,v)(-z_x)=0\implies z_x=\frac{F_1'}{F_1'+F_2'};\]
+对 \(y\) 同理 \(z_y=\dfrac{F_2'}{F_1'+F_2'}\)。于是有恒等式
+\[z_x+z_y=1.\]
+两边对 \(x\) 求偏导：\(z_{xx}+z_{yx}=0\)；对 \(y\) 求偏导：\(z_{xy}+z_{yy}=0\)。相加（\(z\in C^2\)，混合导数相等）：
+\[z_{xx}+z_{xy}+z_{yx}+z_{yy}=0.\qquad\blacksquare\]`,
+methods:["隐函数求导","结构性恒等式（先配 z_x+z_y 再求导）"],
+safen:"隐函数高阶导数是数分多元微分学标准练习（伍胜健第二册相应章节）。"},
+{no:"二 2.2",pts:20,stars:4,parts:[{label:"2.2",ch:"ch6"}],
+statement:String.raw`考察方程组 \[\begin{cases}xy+yz^2+4=0,\\ x^2y+yz-z^2+5=0\end{cases}\] 在点 \(P_0(1,-2,1)\) 的邻域内：
+(1) 能否确定 \(x=x(z),\ y=y(z)\)？
+(2) 能否确定 \(z=z(y),\ x=x(y)\)？
+(3) 能否确定 \(y=y(x),\ z=z(x)\)？
+并在能确定的情形求 \(P_0\) 处相应的导数值。`,
+analysis:String.raw`两个方程三个变量：剩一个自由变量。用隐函数组存在定理逐一检验三个 Jacobi 行列式在 \(P_0\) 是否非零；求导归结为二元线性方程组（克莱姆法则）。`,
+solution:String.raw`记 \(F=xy+yz^2+4,\ G=x^2y+yz-z^2+5\)。在 \(P_0(1,-2,1)\)：
+\[F_x=-2,\ F_y=2,\ F_z=-4;\qquad G_x=-4,\ G_y=2,\ G_z=-4.\]
+三个 Jacobi 行列式：
+\[\frac{D(F,G)}{D(x,y)}=(-2)(2)-(2)(-4)=4\ne0,\qquad
+\frac{D(F,G)}{D(z,x)}=(-4)(-4)-(-2)(-4)=8\ne0,\qquad
+\frac{D(F,G)}{D(y,z)}=(2)(-4)-(-4)(2)=0.\]
+由隐函数组存在定理：
+(1) \(\frac{D(F,G)}{D(x,y)}\ne0\ \Rightarrow\) 可确定 \(x=x(z),\ y=y(z)\)；
+(2) \(\frac{D(F,G)}{D(z,x)}\ne0\ \Rightarrow\) 可确定 \(z=z(y),\ x=x(y)\)；
+(3) \(\frac{D(F,G)}{D(y,z)}=0\)，判别条件不满足，<strong>不能</strong>以 \(x\) 为自变量解出 \(y,z\)。
+导数值：以 \(z\) 为自变量时，对方程组关于 \(z\) 求导得线性方程组
+\[\begin{cases}-2\,x'(z)+2\,y'(z)=4\\ -4\,x'(z)+2\,y'(z)=4\end{cases}\implies x'(1)=0,\ y'(1)=2;\]
+以 \(y\) 为自变量时
+\[\begin{cases}-4\,z'(y)-2\,x'(y)=-2\\ -4\,z'(y)-4\,x'(y)=-2\end{cases}\implies z'(-2)=\frac12,\ x'(-2)=0.\]`,
+methods:["隐函数组存在定理（Jacobi 行列式）","线性方程组求导（克莱姆法则）"],
+safen:"隐函数组理论是数分多元微分学的正式内容（伍胜健第二册隐函数组一节），本题为其标准考法。"},
+{no:"三",pts:20,stars:4,parts:[{ch:"ch6"}],
+statement:String.raw`求 \(f(x,y)=(y-x^2)(y-x^3)\) 的全部极值。`,
+analysis:String.raw`解驻点方程组得三个驻点；二阶判别处理两个；\((0,0)\) 处判别式为 0，回归定义/沿路径考察符号。`,
+solution:String.raw`\(f_x=x(5x^3-3xy-2y),\ f_y=2y-x^2-x^3\)。由 \(f_y=0\) 得 \(y=\frac{x^2+x^3}2\)，代入 \(f_x=0\)：
+\[x=0\quad\text{或}\quad 10x=(1+x)(3x+2)\iff 3x^2-5x+2=0\iff x=1,\ \tfrac23.\]
+得三个驻点：\((0,0),\ (1,1),\ \big(\tfrac23,\tfrac{10}{27}\big)\)。
+二阶导：\(A=f_{xx}=20x^3-6xy-2y,\ B=f_{xy}=-3x^2-2x,\ C=f_{yy}=2\)。
+<ul>
+<li>\(\big(\tfrac23,\tfrac{10}{27}\big)\)：\(A=\tfrac{100}{27},\ B=-\tfrac83,\ AC-B^2=\tfrac{200}{27}-\tfrac{64}9=\tfrac8{27}>0\) 且 \(A>0\)，<strong>极小值</strong> \(f=-\tfrac4{729}\)。</li>
+<li>\((1,1)\)：\(A=12,\ B=-5,\ AC-B^2=24-25=-1<0\)，非极值。</li>
+<li>\((0,0)\)：\(A=B=0,\ AC-B^2=0\)，判别失效。取路径 \(y=0\)：\(f(x,0)=x^5\) 在 \(0\) 两侧变号，故非极值。</li>
+</ul>
+\(f\) 为多项式处处可微，极值点必为驻点，故全部极值为：在 \(\big(\tfrac23,\tfrac{10}{27}\big)\) 取极小值 \(-\tfrac4{729}\)。`,
+methods:["驻点方程组","二阶判别法 AC−B²","判别失效时沿路径考察"],
+safen:"多元极值全流程（含退化点处理）是数分多元微分学的标准大题（裴礼文有同类）。"},
+{no:"四 4.1",pts:20,stars:4,parts:[{label:"4.1",ch:"ch6"}],
+statement:String.raw`设 \(f\) 在 \((0,0)\) 的某邻域内有定义且在 \((0,0)\) 连续。若 \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{f(x,y)}{x^2+y^2}\) 存在，证明 \(f\) 在 \((0,0)\) 可微。`,
+analysis:String.raw`由连续性先推出 \(f(0,0)=0\)，再证两个偏导为 0，最后按可微定义估计 \(\frac{f}{\sqrt{x^2+y^2}}=\sqrt{x^2+y^2}\cdot\frac{f}{x^2+y^2}\)。`,
+solution:String.raw`记 \(L=\lim\limits_{(x,y)\to(0,0)}\dfrac{f(x,y)}{x^2+y^2}\)。
+由连续性与极限存在：
+\[f(0,0)=\lim_{(x,y)\to(0,0)}f(x,y)=\lim\big[(x^2+y^2)\cdot\tfrac{f}{x^2+y^2}\big]=0\cdot L=0.\]
+沿 \(x\) 轴：\(\frac{f(x,0)-f(0,0)}x=x\cdot\frac{f(x,0)}{x^2}\to0\cdot L=0\)（因 \(\frac{f(x,0)}{x^2}\) 有极限从而局部有界），故 \(f_x'(0,0)=0\)；同理 \(f_y'(0,0)=0\)。
+于是
+\[\frac{f(x,y)-f(0,0)-f_x'x-f_y'y}{\sqrt{x^2+y^2}}
+=\frac{f(x,y)}{\sqrt{x^2+y^2}}=\sqrt{x^2+y^2}\cdot\frac{f(x,y)}{x^2+y^2}\to0\cdot L=0,\]
+故 \(f\) 在 \((0,0)\) 可微（且 \(\mathrm df(0,0)=0\)）。\(\blacksquare\)`,
+methods:["可微性定义","先定出 f(0,0) 与零偏导"],
+safen:"按定义证可微是数分多元微分学经典证明题（谢惠民、裴礼文均有同型）。"},
+{no:"四 4.2",pts:20,stars:4,parts:[{label:"4.2",ch:"ch6"}],
+statement:String.raw`设 \(f(u,v)\) 有一阶连续偏导数，且 \(f(0,0)=0\)。证明：
+\[f(x,y)=\int_0^1\big[x\,f_u(tx,ty)+y\,f_v(tx,ty)\big]\,\mathrm dt.\]`,
+analysis:String.raw`构造一元辅助函数 \(g(t)=f(tx,ty)\)：链式法则给出 \(g'(t)\) 恰为被积函数，再用微积分基本定理。`,
+solution:String.raw`令 \(g(t)=f(tx,ty),\ t\in[0,1]\)。由链式法则
+\[g'(t)=x\,f_u(tx,ty)+y\,f_v(tx,ty).\]
+由微积分基本定理及 \(f(0,0)=0\)：
+\[f(x,y)=g(1)=g(0)+\int_0^1g'(t)\,\mathrm dt=\int_0^1\big[x\,f_u(tx,ty)+y\,f_v(tx,ty)\big]\,\mathrm dt.\qquad\blacksquare\]`,
+methods:["一元辅助函数 g(t)=f(tx,ty)","链式法则+微积分基本定理"],
+safen:"「沿射线积分表示」是数分一元与多元衔接处的经典技巧（谢惠民《习题课讲义》有同型题）。"},
+{no:"五 5.1",pts:20,stars:4,parts:[{label:"5.1",ch:"ch4"}],
+statement:String.raw`设 \(f(x)\) 是定义在 \(\mathbb R\) 上的以 \(T\ne0\) 为周期的无穷阶光滑函数，\(k\) 为给定的自然数。证明：一定存在点 \(\xi\in\mathbb R\)，使得 \(f^{(k)}(\xi)=0\)。`,
+analysis:String.raw`周期平移产生无穷串相等函数值 → Rolle 给出 \(f'\) 的无穷串零点（可取严格递增）→ 对 \(f'\) 递推再用 Rolle，共 \(k\) 次。`,
+solution:String.raw`取任一点 \(x_1\)，由周期性
+\[f(x_1)=f(x_1+T)=f(x_1+2T)=\cdots=f(x_1+mT),\qquad m=0,1,2,\dots\]
+对每一对相邻点 \(x_1+mT,\ x_1+(m+1)T\) 用 Rolle 定理，得 \(\xi_{1,m}\in(x_1+mT,\ x_1+(m+1)T)\) 使 \(f'(\xi_{1,m})=0\)。这些零点分属互不重叠的区间，故可排成严格递增序列
+\[\xi_{1,0}<\xi_{1,1}<\xi_{1,2}<\cdots\]
+对 \(f'\) 的相邻零点 \(\xi_{1,m},\xi_{1,m+1}\) 再用 Rolle，得 \(f''\) 的递增零点串 \(\xi_{2,m}\)。如此递推 \(k\) 次，得 \(f^{(k)}\) 的零点 \(\xi_{k,0}\in\mathbb R\)。任取其一即为所求。\(\blacksquare\)`,
+methods:["Rolle 定理的迭代使用","周期函数平移产生相等值"],
+safen:"周期函数导数零点及其递推是数分中值定理经典题（裴礼文微分中值定理一节有同类）。"},
+{no:"五 5.2",pts:20,stars:5,parts:[{label:"5.2",ch:"ch4"}],
+statement:String.raw`设 \(f(u,v)\) 有一阶连续偏导数 \(f_u,f_v\)，且对一切 \(x\) 有 \(f(x,\,1-x)=1\)。证明：在单位圆周 \(u^2+v^2=1\) 上至少存在两个不同的点，使得
+\[v\,f_u(u,v)=u\,f_v(u,v).\]`,
+analysis:String.raw`参数化圆周 \(g(t)=f(\cos t,\sin t)\)。直线 \(v=1-u\) 与圆恰交于 \((1,0),(0,1)\)，对应 \(t=0,\ \frac\pi2\)，故 \(g(0)=g(\frac\pi2)=g(2\pi)=1\)：三处相等 → 两个区间各用一次 Rolle。\(g'(t)=0\) 恰好就是待证等式。`,
+solution:String.raw`令 \(g(t)=f(\cos t,\sin t),\ t\in[0,2\pi]\)。由链式法则
+\[g'(t)=-\sin t\,f_u(\cos t,\sin t)+\cos t\,f_v(\cos t,\sin t).\]
+点 \((u,v)=(\cos t,\sin t)\) 满足 \(v=1-u\) 当且仅当 \(\sin t=1-\cos t\)，即 \(t=\frac\pi2\) 或 \(t=0\ (=2\pi)\)。由条件 \(f(x,1-x)=1\)：
+\[g(0)=f(1,0)=1,\qquad g\Big(\frac\pi2\Big)=f(0,1)=1,\qquad g(2\pi)=f(1,0)=1.\]
+在 \([0,\frac\pi2]\) 上用 Rolle：存在 \(t_1\in(0,\frac\pi2)\) 使 \(g'(t_1)=0\)；在 \([\frac\pi2,2\pi]\) 上用 Rolle：存在 \(t_2\in(\frac\pi2,2\pi)\) 使 \(g'(t_2)=0\)。\(t_1\ne t_2\)。
+在 \(t=t_i\) 处，\(g'(t_i)=0\) 即
+\[-\sin t_i\,f_u+\cos t_i\,f_v=0\iff v_i\,f_u(u_i,v_i)=u_i\,f_v(u_i,v_i),\]
+其中 \((u_i,v_i)=(\cos t_i,\sin t_i)\)。两点 \((u_1,v_1)\ne(u_2,v_2)\)（参数落在不同区间且模长为 1）。证毕。\(\blacksquare\)`,
+methods:["参数化构造辅助函数","Rolle 定理（三处相等取两区间）"],
+safen:"「辅助函数+Rolle」是数分证明题核心套路；本题融合多元偏导与几何（谢惠民、裴礼文均有此类综合题）。"}
+]},
+{
+id:"y2223",label:"2022–2023 学年",date:"2023 年 1 月",tag:"同学收集版",official:false,
+note:"共 6 题。此卷为同学课后收集版（仓库 README 注明：来自作业收集，题量与题目顺序与真实考试未必相同）；手写解答中另有一道直线/平面题未见于本卷，未收录。",
+problems:[
+{no:"1",pts:null,stars:3,parts:[{label:"(1)",ch:"ch4"},{label:"(2)",ch:"ch4"}],
+statement:String.raw`设 \(f\in C^1[0,2]\)，\(f(0)=f(2)=0\)，记 \(M=\max\limits_{x\in[0,2]}|f(x)|\)。
+(1) 证明：存在 \(\xi\in(0,2)\)，使得 \(|f'(\xi)|\ge M\)；
+(2) 若对一切 \(x\in(0,2)\) 都有 \(|f'(x)|\lt M\)，证明 \(f\equiv0\)。`,
+analysis:String.raw`最大值点必在内部（端点值为 0）；按最大值点落在左半还是右半区间，选短的一侧用拉格朗日中值定理，使差商的分母 \(\le1\)。(2) 是 (1) 的直接反证。`,
+solution:String.raw`(1) 若 \(M=0\) 结论显然。设 \(M>0\)，取 \(|f(x_0)|=M\)；因端点值为 0，\(x_0\in(0,2)\)。
+若 \(x_0\le1\)：在 \([0,x_0]\) 上用拉格朗日中值定理，存在 \(\xi\in(0,x_0)\)，
+\[|f'(\xi)|=\frac{|f(x_0)-f(0)|}{x_0}=\frac M{x_0}\ge M\quad(\text{因 }x_0\le1).\]
+若 \(x_0\ge1\)：在 \([x_0,2]\) 上同理，存在 \(\xi\in(x_0,2)\)，
+\[|f'(\xi)|=\frac{|f(2)-f(x_0)|}{2-x_0}=\frac M{2-x_0}\ge M\quad(\text{因 }2-x_0\le1).\]
+(2) 反证：若 \(f\not\equiv0\) 则 \(M>0\)，由 (1) 存在 \(\xi\in(0,2)\) 使 \(|f'(\xi)|\ge M\)，与题设 \(|f'(x)|\lt M\)（对一切 \(x\)）矛盾。故 \(M=0\)，即 \(f\equiv0\)。\(\blacksquare\)`,
+methods:["拉格朗日中值定理（选短区间控制分母）","反证法"],
+safen:"中值定理与最大值点的配合是数分微分中值定理一节的标准题型（裴礼文§3.2 同类）。"},
+{no:"2",pts:null,stars:2,parts:[{ch:"ch5"}],
+statement:String.raw`设 \(P_1,P_2\) 是单位球面 \(x^2+y^2+z^2=1\) 上两个不同的点，\(O\) 为原点。证明：
+\[\big(\overrightarrow{OP_1}\times\overrightarrow{OP_2}\big)^2+\big(\overrightarrow{OP_1}\cdot\overrightarrow{OP_2}\big)^2=1.\]`,
+analysis:String.raw`拉格朗日恒等式：\((\vec a\times\vec b)^2=|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2\)，移项即得；本题只需 \(|\vec a|=|\vec b|=1\)。`,
+solution:String.raw`记 \(\vec a=\overrightarrow{OP_1},\ \vec b=\overrightarrow{OP_2}\)，则 \(|\vec a|=|\vec b|=1\)。由拉格朗日恒等式
+\[\big(\vec a\times\vec b\big)^2+\big(\vec a\cdot\vec b\big)^2=|\vec a|^2\,|\vec b|^2=1.\qquad\blacksquare\]
+（用坐标直接验证亦可：\((\vec a\times\vec b)^2\) 展开后各项恰为 \(|\vec a|^2|\vec b|^2\) 减去 \((\vec a\cdot\vec b)^2\)；几何上即 \(\sin^2\theta+\cos^2\theta=1\)。）`,
+methods:["拉格朗日恒等式（叉积与点积的关系）"],
+safen:"向量代数恒等式，数分/高数教材向量代数章节均有推导。"},
+{no:"3",pts:null,stars:3,parts:[{ch:"ch4"}],
+statement:String.raw`设 \(f\in C^2[a,b]\)，\(f(a)=f(b)=0\)，且 \(f\big(\frac{a+b}2\big)>0\)。证明：存在 \(\xi\in(a,b)\)，使得 \(f''(\xi)<0\)。`,
+analysis:String.raw`与 2024–2025 年第 4 题同型（此处 \(c\) 恰为中点）。两次拉格朗日中值定理级联；或对两个端点做对称中点泰勒展开后相加。`,
+solution:String.raw`记 \(c=\frac{a+b}2\)。
+<strong>方法一（两次中值定理）</strong>：在 \([a,c]\)、\([c,b]\) 上分别用拉格朗日中值定理，存在 \(\xi_1\in(a,c),\ \xi_2\in(c,b)\)：
+\[f'(\xi_1)=\frac{f(c)-f(a)}{c-a}=\frac{2f(c)}{b-a}>0,\qquad
+f'(\xi_2)=\frac{f(b)-f(c)}{b-c}=-\frac{2f(c)}{b-a}<0.\]
+再在 \([\xi_1,\xi_2]\) 上对 \(f'\) 用中值定理：存在 \(\xi\in(\xi_1,\xi_2)\)，
+\[f''(\xi)=\frac{f'(\xi_2)-f'(\xi_1)}{\xi_2-\xi_1}<0.\qquad\blacksquare\]
+<strong>方法二（对称泰勒）</strong>：在 \(c\) 处展开到两端（\(f'(c)\) 项因对称相消）：
+\[0=f(a)=f(c)+f'(c)\frac{a-b}2+\frac{f''(\eta_1)}2\Big(\frac{b-a}2\Big)^2,\qquad
+0=f(b)=f(c)+f'(c)\frac{b-a}2+\frac{f''(\eta_2)}2\Big(\frac{b-a}2\Big)^2.\]
+两式相加：\(2f(c)+\frac{(b-a)^2}8\big(f''(\eta_1)+f''(\eta_2)\big)=0\)，故 \(f''(\eta_1)+f''(\eta_2)<0\)，\(\eta_1,\eta_2\) 中至少有一个使 \(f''<0\)。`,
+methods:["拉格朗日中值定理（两次级联）","对称中点泰勒展开"],
+safen:"微分中值定理经典题；与 2024–2025 年第 4 题互为变体（数分教材中值定理一节常见）。"},
+{no:"4",pts:null,stars:3,parts:[{label:"(1)",ch:"ch1"},{label:"(2)",ch:"ch6"},{label:"(3)",ch:"ch1"}],
+statement:String.raw`求下列极限（或判断其存在性）：
+(1) \(\displaystyle\lim_{x\to0}\frac{\int_0^{x^3}\sin^3 2t\,\mathrm dt}{\int_0^{x^2}\tan t^5\,\mathrm dt}\)；
+(2) \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2y}{x^4+y^2}\)；
+(3) \(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{n}{n^2+k^2}\)。`,
+analysis:String.raw`(1) 等价无穷小替换后变限积分直接积出；(2) 取路径族 \(y=kx^2\) 证明极限不存在；(3) 识别为黎曼和，化为定积分。`,
+solution:String.raw`(1) 当 \(t\to0\)：\(\sin^3 2t\sim(2t)^3=8t^3,\ \tan t^5\sim t^5\)。故
+\[\int_0^{x^3}\sin^3 2t\,\mathrm dt\sim\int_0^{x^3}8t^3\,\mathrm dt=2x^{12},\qquad
+\int_0^{x^2}\tan t^5\,\mathrm dt\sim\int_0^{x^2}t^5\,\mathrm dt=\frac{x^{12}}6,\]
+极限 \(=\dfrac{2}{1/6}=12\)。
+(2) 取路径 \(y=kx^2\)（\(k\ne0\)）：
+\[\frac{x^2\cdot kx^2}{x^4+k^2x^4}=\frac k{1+k^2},\]
+随 \(k\) 取不同值，极限值不同，故原极限<strong>不存在</strong>。
+(3) \[\sum_{k=1}^n\frac n{n^2+k^2}=\sum_{k=1}^n\frac{1}{1+(k/n)^2}\cdot\frac1n\] 是 \(f(x)=\frac1{1+x^2}\) 在 \([0,1]\) 上 \(n\) 等分的黎曼和，故
+\[\lim_{n\to\infty}\sum_{k=1}^n\frac n{n^2+k^2}=\int_0^1\frac{\mathrm dx}{1+x^2}=\frac\pi4.\]`,
+methods:["等价无穷小替换（配合变限积分）","路径法判极限不存在","黎曼和化定积分"],
+safen:"(3) 是经典黎曼和极限（谢惠民《习题课讲义》上册有同型例题）；(2) 路径法见多元极限部分。"},
+{no:"5",pts:null,stars:4,parts:[{label:"(1)",ch:"ch6"},{label:"(2)",ch:"ch6"}],
+statement:String.raw`(1) 设 \[z=\arctan\frac{(x-3)y+(x^2+x-1)y^2}{(x-2)y+(x-3)^2y^4},\] 求 \(\dfrac{\partial z}{\partial y}\Big|_{(3,0)}\)。
+(2) 设方程 \[m\Big(x+\frac zy\Big)^n+n\Big(y+\frac zx\Big)^m=1\qquad(m,n\in\mathbb N^*)\] 确定隐函数 \(z=z(x,y)\)，证明：\(xz_x+yz_y+xy=z\)。`,
+analysis:String.raw`(1) 直接代入 \((3,0)\) 会出现 \(\frac00\)，应先固定 \(x=3\) 化简分式再求导；(2) 隐函数求导公式 \(z_x=-F_x/F_z\)，关键在于 \(xF_x+yF_y\) 恰好可分解为 \(F_z\cdot(xy-z)\)。`,
+solution:String.raw`(1) 答案：\(11\)。
+固定 \(x=3\)：分子 \(=0\cdot y+11y^2=11y^2\)，分母 \(=(3-2)y+(3-3)^2y^4=y\)。故分式 \(=11y\)，\(z=\arctan(11y)\)，
+\[\frac{\partial z}{\partial y}\Big|_{(3,0)}=\frac{11}{1+0}=11.\]
+<strong>要点</strong>：若先把整个分式对 \(y\) 求导再代 \((3,0)\)，分子分母同时为零（\(\frac00\) 型），无法求出；正确做法是先固定另一变量化简（或回归偏导数定义）。
+(2) 记 \(u=x+\frac zy,\ v=y+\frac zx,\ F=m\,u^n+n\,v^m-1\)。视 \(z\) 为独立变量求偏导：
+\[F_x=mn\,u^{n-1}-\frac{mn\,z}{x^2}v^{m-1},\quad
+F_y=mn\,v^{m-1}-\frac{mn\,z}{y^2}u^{n-1},\quad
+F_z=mn\Big(\frac{u^{n-1}}y+\frac{v^{m-1}}x\Big).\]
+由隐函数求导公式 \(z_x=-\dfrac{F_x}{F_z},\ z_y=-\dfrac{F_y}{F_z}\)，故
+\[xz_x+yz_y=-\frac{xF_x+yF_y}{F_z}
+=-\frac{mn\big[xu^{n-1}+yv^{m-1}-z\big(\frac{v^{m-1}}x+\frac{u^{n-1}}y\big)\big]}{mn\big(\frac{u^{n-1}}y+\frac{v^{m-1}}x\big)}.\]
+注意 \(F_z\) 的括号与后一项相同，而
+\[xu^{n-1}+yv^{m-1}=xy\Big(\frac{u^{n-1}}y+\frac{v^{m-1}}x\Big),\]
+代入得
+\[xz_x+yz_y=-\Big[xy-z\Big]=z-xy,\qquad\text{即}\quad xz_x+yz_y+xy=z.\qquad\blacksquare\]`,
+methods:["0/0 型偏导：先固定另一变量或用定义","隐函数求导公式（巧算 xF_x+yF_y）"],
+safen:"隐函数求导是数分多元微分学标准内容；(1) 的「先固定再求导」技巧见谢惠民多元微分部分。"},
+{no:"6",pts:null,stars:4,parts:[{label:"(1)",ch:"ch3"},{label:"(2)",ch:"ch3"}],
+statement:String.raw`计算：
+(1) \(\displaystyle\int_{-1}^{1}\Big(\frac{\sin^2x}{1+e^x}+\frac{\cos^2x}{1+e^{-x}}\Big)\mathrm dx\)；
+(2) \(\displaystyle\int_0^{\pi/4}\ln\frac{\sin\big(x+\frac\pi4\big)}{\cos x}\,\mathrm dx\)。`,
+analysis:String.raw`(1) 对第二项作 \(x\mapsto-x\)，与第一项合并后用 \(\frac1{1+e^x}+\frac1{1+e^{-x}}=1\)；再对 \(\int\frac{\mathrm dx}{1+e^x}\) 用一次区间再现。(2) 化简为 \(\ln(1+\tan x)-\frac12\ln2\)，对 \(J=\int_0^{\pi/4}\ln(1+\tan x)\) 用 \(x\mapsto\frac\pi4-x\) 的自对称。`,
+solution:String.raw`(1) 答案：\(1\)。对第二项作代换 \(x\mapsto-x\)（区间对称）：
+\[\int_{-1}^1\frac{\cos^2x}{1+e^{-x}}\mathrm dx=\int_{-1}^1\frac{\cos^2x}{1+e^x}\mathrm dx,\]
+故
+\[I=\int_{-1}^1\frac{\sin^2x+\cos^2x}{1+e^x}\,\mathrm dx=\int_{-1}^1\frac{\mathrm dx}{1+e^x}.\]
+再记 \(K=\int_{-1}^1\frac{\mathrm dx}{1+e^x}\)，由同一代换 \(K=\int_{-1}^1\frac{\mathrm dx}{1+e^{-x}}\)，相加：
+\[2K=\int_{-1}^1\Big(\frac1{1+e^x}+\frac1{1+e^{-x}}\Big)\mathrm dx=\int_{-1}^1\mathrm dx=2\implies K=1.\]
+故 \(I=1\)。
+(2) 答案：\(0\)。
+\[\frac{\sin(x+\frac\pi4)}{\cos x}=\frac{\frac{\sqrt2}2(\sin x+\cos x)}{\cos x}=\frac{\sqrt2}2(1+\tan x),\]
+故原积分 \(=J-\frac12\ln2\cdot\frac\pi4\)，其中 \(J=\int_0^{\pi/4}\ln(1+\tan x)\mathrm dx\)。对 \(J\) 作代换 \(x\mapsto\frac\pi4-x\)：\(\tan(\frac\pi4-x)=\frac{1-\tan x}{1+\tan x}\)，于是
+\[1+\tan\Big(\frac\pi4-x\Big)=\frac2{1+\tan x},\]
+\[J=\int_0^{\pi/4}\ln\frac2{1+\tan x}\mathrm dx=\frac\pi4\ln2-J\implies J=\frac\pi8\ln2.\]
+故原积分 \(=\frac\pi8\ln2-\frac\pi8\ln2=0\)。`,
+methods:["区间再现（对称代换）","恒等式 1/(1+eˣ)+1/(1+e⁻ˣ)=1 与 tan(π/4−x) 变换"],
+safen:"对称区间上的配对技巧是数分定积分计算的经典方法（谢惠民、裴礼文定积分部分均有大量同类题；\(\int_0^{\pi/4}\ln(1+\tan x)\) 即名题）。"}
+]},
+{
+id:"y2526",label:"2025–2026 学年",date:"2026 年 1 月",tag:"考点骨架版",official:false,
+note:"本卷目前只找到被转载的「考点骨架」（原微信文章公式以图片呈现，转载时全部丢失），未能取得完整题目与解答。以下按骨架如实罗列考点并给出复习定位，公式细节恕不臆造。难度星级为按考点的估计值。",
+problems:[
+{no:"一",pts:15,stars:3,parts:[{ch:"ch5"}],skeleton:true,
+statement:String.raw`向量代数与空间解析几何（3 小题 × 5 分）：已知平行四边形面积 / 平行六面体体积，求参数或相关量的值；求平面方程；梯度与方向导数。<span class="caveat">公式缺失——仅考点骨架</span>`,
+analysis:"按考点定位：面积/体积对应叉积模与混合积；平面方程对应点法式；梯度与方向导数对应第六章。",
+solution:null,
+methods:["叉积·混合积（骨架）","平面方程（骨架）","梯度与方向导数（骨架）"],
+safen:"向量代数与多元微分方向导数，数分对应章节为向量代数、多元微分学。"},
+{no:"二",pts:15,stars:3,parts:[{ch:"ch4"}],skeleton:true,
+statement:String.raw`（证明题）设函数在闭区间连续、开区间可导且导数恒正（相关极限存在），证明关于单调性 / 值域的结论。<span class="caveat">公式缺失——仅考点骨架</span>`,
+analysis:"单调性 + 介值/极限配合：用导数符号与拉格朗日中值定理控制函数走向。",
+solution:null,
+methods:["导数符号与单调性（骨架）","中值定理控制（骨架）"],
+safen:"数分一元部分的单调性与介值定理综合题。"},
+{no:"三",pts:15,stars:3,parts:[{ch:"ch4"}],skeleton:true,
+statement:String.raw`Peano 余项泰勒公式与极限（5 分 + 10 分）。<span class="caveat">公式缺失——仅考点骨架</span>`,
+analysis:"与 2023–2024 年一、1.2 同类：高阶展开求极限。",
+solution:null,
+methods:["泰勒公式与极限（骨架）"],
+safen:"泰勒公式求极限，数分经典题型。"},
+{no:"四",pts:15,stars:3,parts:[{ch:"ch6"}],skeleton:true,
+statement:String.raw`二元函数的连续性、偏导数与极限（5 分 + 10 分）。<span class="caveat">公式缺失——仅考点骨架</span>`,
+analysis:"与 2024–2025 年第 1、6 题同类：多元极限计算与可微性/连续性讨论。",
+solution:null,
+methods:["多元极限与连续（骨架）"],
+safen:"多元函数极限与连续性，数分多元部分标准内容。"},
+{no:"五",pts:15,stars:4,parts:[{ch:"ch6"}],skeleton:true,
+statement:String.raw`（3 小题 × 5 分）二阶偏微分方程的函数方程组：求通解 / 验证解 / 求表达式。<span class="caveat">公式缺失——仅考点骨架</span>`,
+analysis:"变量代换化简二阶 PDE（如 u=x+ay 型代换消去混合项），本质是链式法则的高阶使用。",
+solution:null,
+methods:["变量代换与二阶偏导方程（骨架）"],
+safen:"数分多元微分学的变量代换专题（裴礼文有整节同类题）。"},
+{no:"六",pts:15,stars:4,parts:[{ch:"ch6"}],skeleton:true,
+statement:String.raw`（15 分）二阶连续偏导函数的极值题。<span class="caveat">公式缺失——仅考点骨架</span>`,
+analysis:"与 2023–2024 年第三题、2024–2025 年第 8 题同类：驻点 + 二阶判别，可能含隐函数或约束。",
+solution:null,
+methods:["多元极值（骨架）"],
+safen:"多元极值，数分标准大题。"},
+{no:"七",pts:10,stars:4,parts:[{ch:"ch5"}],skeleton:true,
+statement:String.raw`（10 分）证明：曲线为直线的充要条件（切向方向恒定 / 曲率恒为零型）。<span class="caveat">公式缺失——仅考点骨架</span>`,
+analysis:"向量函数 r(t)：当 r′(t)≠0 时，曲线为直线 ⟺ r′(t) 方向恒定 ⟺ r′(t)×r″(t)≡0。",
+solution:null,
+methods:["向量函数与曲线（骨架）"],
+safen:"向量分析与曲线论入门，数分/高数向量代数与解析几何章节延伸。"}
+]},
+]};
+
+/* ---------- render ---------- */
+const years=DATA.years.slice().sort((a,b)=>a.id<b.id?-1:1);
+let curYear="all", chSel=new Set(), stSel=new Set();
+
+function starsHTML(n){let s="";for(let i=1;i<=5;i++)s+=i<=n?"★":"☆";return s;}
+function fmtRefs(refs){return refs.map(r=>`<span class="ref">${r}</span>`).join(" · ");}
+
+function iterProblems(cb){
+  years.forEach(y=>{if(curYear!=="all"&&curYear!==y.id)return;
+    y.problems.forEach(p=>cb(y,p));});
+}
+function problemVisible(y,p){
+  if(curYear!=="all"&&curYear!==y.id)return false;
+  if(chSel.size&&!p.parts.some(pt=>chSel.has(pt.ch)))return false;
+  if(stSel.size&&!stSel.has(String(p.stars)))return false;
+  return true;
+}
+function partLabel(p,pt){return pt.label?`${p.no} ${pt.label}`:p.no;}
+
+/* tabs */
+const tabsEl=document.getElementById("tabs");
+[{id:"all",label:"全部年份"}].concat(years.map(y=>({id:y.id,label:y.label}))).forEach(t=>{
+  const b=document.createElement("button");b.className="tab"+(t.id==="all"?" on":"");
+  b.textContent=t.label;b.dataset.id=t.id;
+  b.onclick=()=>{curYear=t.id;tabsEl.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.id===t.id));renderProblems();renderStats();};
+  tabsEl.appendChild(b);
+});
+
+/* chapter chips with counts */
+const chChips=document.getElementById("chChips");
+Object.keys(CH).forEach(k=>{
+  let c=0;years.forEach(y=>y.problems.forEach(p=>p.parts.forEach(pt=>{if(pt.ch===k)c++;})));
+  const b=document.createElement("button");b.className="fchip";b.dataset.ch=k;
+  b.innerHTML=`${CH[k]} <span class="cnt">${c}</span>`;
+  b.onclick=()=>{b.classList.toggle("on");chSel.has(k)?chSel.delete(k):chSel.add(k);renderProblems();renderStats();};
+  chChips.appendChild(b);
+});
+/* star chips */
+const stChips=document.getElementById("stChips");
+[1,2,3,4,5].forEach(n=>{
+  const b=document.createElement("button");b.className="fchip";b.dataset.st=n;
+  b.innerHTML=`${"★".repeat(n)}${"☆".repeat(5-n)}`;
+  b.onclick=()=>{b.classList.toggle("on");stSel.has(String(n))?stSel.delete(String(n)):stSel.add(String(n));renderProblems();renderStats();};
+  stChips.appendChild(b);
+});
+
+/* stats */
+function renderStats(){
+  const cnt={ch1:0,ch2:0,ch3:0,ch4:0,ch5:0,ch6:0},sc={};
+  iterProblems((y,p)=>{
+    if(!problemVisible(y,p))return;
+    p.parts.forEach(pt=>{cnt[pt.ch]++;});
+    sc[p.stars]=(sc[p.stars]||0)+1;
+  });
+  const total=Object.values(cnt).reduce((a,b)=>a+b,0);
+  const maxC=Math.max(...Object.values(cnt),1);
+  const sorted=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  const top=sorted[0];
+  let bars=sorted.map(k=>`<div class="bar">
+    <div class="row"><span>${CH[k]}</span><span>${cnt[k]} 次（${total?Math.round(100*cnt[k]/total):0}%）</span></div>
+    <div class="track"><div class="fill" style="width:${100*cnt[k]/maxC}%"></div></div></div>`).join("");
+  const maxS=Math.max(...Object.values(sc),1);
+  let sbars=[5,4,3,2,1].map(n=>`<div class="bar gold">
+    <div class="row"><span>${"★".repeat(n)}${"☆".repeat(5-n)}</span><span>${sc[n]||0} 题</span></div>
+    <div class="track"><div class="fill" style="width:${100*(sc[n]||0)/maxS}%"></div></div></div>`).join("");
+  document.getElementById("stats").innerHTML=
+    `<h2>考点统计${curYear==="all"?"":"（当前年份）"}${chSel.size||stSel.size?"（已按筛选）":""}</h2>
+    <p style="font-size:13px;color:var(--muted);margin:4px 0 0">统计口径：每个小问计 1 次，共 ${total} 个小问。涉及考点最多的章节：<b style="color:var(--brand)">${CH[top]}（${cnt[top]} 次）</b></p>
+    <div class="statgrid"><div>${bars}</div><div><h3 style="font-size:14px;margin:4px 0 2px;color:var(--muted)">难度分布</h3>${sbars}</div></div>`;
+  if(window.renderMathInElement)renderMathInElement(document.getElementById("stats"));
+}
+
+/* problems */
+const probsEl=document.getElementById("problems");
+function renderProblems(){
+  probsEl.innerHTML="";
+  years.forEach(y=>{
+    const vis=y.problems.filter(p=>problemVisible(y,p));
+    if(!vis.length)return;
+    const h=document.createElement("h2");
+    h.className="sec";h.style.fontSize="17px";
+    h.textContent=`${y.label} 期末（${y.date}）· ${y.tag}`;
+    probsEl.appendChild(h);
+    if(y.note){const n=document.createElement("div");n.className="caveat";n.textContent=y.note;probsEl.appendChild(n);}
+    vis.forEach(p=>probsEl.appendChild(card(p)));
+  });
+  if(window.renderMathInElement)renderMathInElement(probsEl,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+}
+function card(p){
+  const d=document.createElement("div");d.className="card";
+  const chs=[...new Set(p.parts.map(pt=>CH[pt.ch]))];
+  const sp=p.no.indexOf(" ");
+  const title=sp>0?`第${p.no.slice(0,sp)}题 · ${p.no.slice(sp+1)}`:`第 ${p.no} 题`;
+  const head=`<div class="phead"><span class="pno">${title}</span>
+    ${p.pts!=null?`<span class="ppts">${p.pts} 分</span>`:""}
+    <span class="stars" title="难度 ${p.stars}/5">${starsHTML(p.stars)}</span></div>`;
+  let body=`<div class="stmt">${p.statement}</div>`;
+  if(p.skeleton){
+    body+=`<div class="caveat">解答暂缺：本卷仅存考点骨架（见年份说明），上方「思路」为按考点给出的复习定位。</div>
+    ${p.analysis?`<div class="solbox show"><h4>思路定位</h4><div>${p.analysis}</div></div>`:""}`;
+  }else{
+    body+=`<button class="sol">展开思路与解答 ▾</button>
+    <div class="solbox">
+      ${p.analysis?`<h4>思路</h4><div>${p.analysis}</div>`:""}
+      <h4>详细解答</h4><div>${p.solution}</div>
+      ${p.methods?`<h4>方法与思路总结</h4><div class="methods">${p.methods.map(m=>`<span class="m">${m}</span>`).join("")}</div>`:""}
+      ${p.safen?`<h4>与数学分析的对应</h4><div class="footnote">${p.safen}</div>`:""}
+      <h4>教材章节</h4><div>${chs.map(c=>`<span class="badge g">${c}</span>`).join("")}</div>
+    </div>`;
+  }
+  d.innerHTML=head+`<div>${chs.map(c=>`<span class="badge">${c}</span>`).join("")}${p.skeleton?`<span class="badge y">骨架</span>`:""}</div>`+body;
+  const btn=d.querySelector("button.sol");
+  if(btn){const box=d.querySelector(".solbox");
+    btn.onclick=()=>{const open=btn.classList.toggle("open");box.classList.toggle("show",open);
+      btn.textContent=open?"收起解答 ▴":"展开思路与解答 ▾";};}
+  return d;
+}
+
+/* methods overview */
+function renderMethods(){
+  const map=new Map();
+  years.forEach(y=>y.problems.forEach(p=>{
+    (p.methods||[]).forEach(m=>{
+      if(!map.has(m))map.set(m,{n:0,refs:[]});
+      const e=map.get(m);e.n++;e.refs.push(`${y.label.replace(" 学年","")}·${p.no}`);
+    });
+  }));
+  const sorted=[...map.entries()].sort((a,b)=>b[1].n-a[1].n);
+  const el=document.getElementById("methods");
+  el.innerHTML=`<p style="font-size:13px;color:var(--muted)">${SAFENOTE}</p>`+
+    sorted.map(([m,e])=>`<div class="mi"><b>${m}</b> <span class="ref">（出现 ${e.n} 次：${e.refs.join(" · ")}）</span></div>`).join("");
+}
+
+renderStats();renderProblems();renderMethods();
+document.addEventListener("DOMContentLoaded",()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+  }
+});
+
+</script>
+</body>
+</html>
