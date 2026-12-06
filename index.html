@@ -75,7 +75,7 @@ footer{margin-top:40px;font-size:12.5px;color:var(--muted);text-align:center}
 <p>教材对照：《高等数学（第三版）》上册，李忠、周建莹，北京大学出版社</p>
 <div class="src">
 <b>来源与体例说明</b>：
-2023–2024、2024–2025 为官方「试题与参考答案」卷；2022–2023 为同学课后收集版（题量与顺序未必与真实试卷一致，另有一道手写解答中的直线/平面题未见于试卷，未收录）；2025–2026 目前仅有考点骨架（公式缺失），如实标注、不臆造。解答系依据参考答案思路重新撰写，非原文誊录。试卷来源：GitHub 仓库 flower418/Advanced_Mathematics_A。
+2023–2024、2024–2025 为官方「试题与参考答案」卷；2022–2023 为同学课后收集版（题量与顺序未必与真实试卷一致，另有一道手写解答中的直线/平面题未见于试卷，未收录）；2025–2026 为 Plib 存档的数学科学学院期末卷（全校统考，无参考答案，解答自撰并经数值验证）。解答系依据参考答案思路重新撰写，非原文誊录。试卷来源：GitHub 仓库 flower418/Advanced_Mathematics_A 与 Plib。
 </div>
 </header>
 
@@ -117,7 +117,7 @@ solution:String.raw`答案：\(1\)。
 故指数趋于 \(0\)，原极限 \(=e^0=1\)。
 <strong>易错点</strong>：由 \(\ln(x^2+y^2)<0\)，\(x^2\ln(x^2+y^2)\le (x^2+y^2)\ln(x^2+y^2)\) 不成立（两边同乘负数不等号反向）；正确做法是先取绝对值再控制。`,
 methods:["极坐标估计（多元幂指型极限）"],
-safen:"多元极限的 \(e\) 化与极坐标绝对值控制，见数分多元函数极限一节及谢惠民《习题课讲义》对应章节。"},
+safen:String.raw`多元极限的 \(e\) 化与极坐标绝对值控制，见数分多元函数极限一节及谢惠民《习题课讲义》对应章节。`},
 {no:"2",pts:11,stars:3,parts:[{ch:"ch1"}],
 statement:String.raw`求 \[\lim_{x\to+\infty}\left(\frac{\pi}{2}-\arctan x\right)^{1/\ln x}.\]`,
 analysis:String.raw`\(0^0\) 型幂指极限：取对数化商，利用恒等式 \(\frac\pi2-\arctan x=\arctan\frac1x\sim\frac1x\)。`,
@@ -128,7 +128,7 @@ solution:String.raw`答案：\(e^{-1}\)。
 \[\ln L=\frac{-\ln x+o(1)}{\ln x}\to -1,\qquad L=e^{-1}.\]
 （也可对 \(\frac{\ln(\pi/2-\arctan x)}{\ln x}\) 用洛必达法则。）`,
 methods:["幂指型取对数","等价无穷小（arctan 恒等式）"],
-safen:"一元函数极限的 \(0^0\) 型处理是数分基本功；\(\arctan x+\arctan\frac1x=\frac\pi2\) 的恒等式用法见裴礼文极限章节同类题。"},
+safen:String.raw`一元函数极限的 \(0^0\) 型处理是数分基本功；\(\arctan x+\arctan\frac1x=\frac\pi2\) 的恒等式用法见裴礼文极限章节同类题。`},
 {no:"3",pts:11,stars:3,parts:[{ch:"ch4"}],
 statement:String.raw`将 \(f(x)=\cos 2x\cdot\ln(1+x)\) 在 \(x=0\) 处展开为带 Peano 余项的泰勒公式（展至 \(x^4\) 项）。`,
 analysis:String.raw`利用两个已知标准展开相乘，逐次收集同幂次系数（本题即课本例题）。`,
@@ -447,54 +447,172 @@ solution:String.raw`(1) 答案：\(1\)。对第二项作代换 \(x\mapsto-x\)（
 \[J=\int_0^{\pi/4}\ln\frac2{1+\tan x}\mathrm dx=\frac\pi4\ln2-J\implies J=\frac\pi8\ln2.\]
 故原积分 \(=\frac\pi8\ln2-\frac\pi8\ln2=0\)。`,
 methods:["区间再现（对称代换）","恒等式 1/(1+eˣ)+1/(1+e⁻ˣ)=1 与 tan(π/4−x) 变换"],
-safen:"对称区间上的配对技巧是数分定积分计算的经典方法（谢惠民、裴礼文定积分部分均有大量同类题；\(\int_0^{\pi/4}\ln(1+\tan x)\) 即名题）。"}
+safen:String.raw`对称区间上的配对技巧是数分定积分计算的经典方法（谢惠民、裴礼文定积分部分均有大量同类题；\(\int_0^{\pi/4}\ln(1+\tan x)\,\mathrm dx\) 即名题）。`}
 ]},
 {
-id:"y2526",label:"2025–2026 学年",date:"2026 年 1 月",tag:"考点骨架版",official:false,
-note:"本卷目前只找到被转载的「考点骨架」（原微信文章公式以图片呈现，转载时全部丢失），未能取得完整题目与解答。以下按骨架如实罗列考点并给出复习定位，公式细节恕不臆造。难度星级为按考点的估计值。",
+id:"y2526",label:"2025–2026 学年",date:"2026 年 1 月",tag:"数学学院期末卷 · Plib 存档",official:true,
+note:"共七个大题（6×15+10=100 分），卷面注明「本张纸正反面都有试题」。本卷取自 Plib「高数A（一）2025年秋期末」存档（全校统考），未附参考答案；以下解答为自行撰写，计算类结论均经数值验证。",
 problems:[
-{no:"一",pts:15,stars:3,parts:[{ch:"ch5"}],skeleton:true,
-statement:String.raw`向量代数与空间解析几何（3 小题 × 5 分）：已知平行四边形面积 / 平行六面体体积，求参数或相关量的值；求平面方程；梯度与方向导数。<span class="caveat">公式缺失——仅考点骨架</span>`,
-analysis:"按考点定位：面积/体积对应叉积模与混合积；平面方程对应点法式；梯度与方向导数对应第六章。",
-solution:null,
-methods:["叉积·混合积（骨架）","平面方程（骨架）","梯度与方向导数（骨架）"],
-safen:"向量代数与多元微分方向导数，数分对应章节为向量代数、多元微分学。"},
-{no:"二",pts:15,stars:3,parts:[{ch:"ch4"}],skeleton:true,
-statement:String.raw`（证明题）设函数在闭区间连续、开区间可导且导数恒正（相关极限存在），证明关于单调性 / 值域的结论。<span class="caveat">公式缺失——仅考点骨架</span>`,
-analysis:"单调性 + 介值/极限配合：用导数符号与拉格朗日中值定理控制函数走向。",
-solution:null,
-methods:["导数符号与单调性（骨架）","中值定理控制（骨架）"],
-safen:"数分一元部分的单调性与介值定理综合题。"},
-{no:"三",pts:15,stars:3,parts:[{ch:"ch4"}],skeleton:true,
-statement:String.raw`Peano 余项泰勒公式与极限（5 分 + 10 分）。<span class="caveat">公式缺失——仅考点骨架</span>`,
-analysis:"与 2023–2024 年一、1.2 同类：高阶展开求极限。",
-solution:null,
-methods:["泰勒公式与极限（骨架）"],
-safen:"泰勒公式求极限，数分经典题型。"},
-{no:"四",pts:15,stars:3,parts:[{ch:"ch6"}],skeleton:true,
-statement:String.raw`二元函数的连续性、偏导数与极限（5 分 + 10 分）。<span class="caveat">公式缺失——仅考点骨架</span>`,
-analysis:"与 2024–2025 年第 1、6 题同类：多元极限计算与可微性/连续性讨论。",
-solution:null,
-methods:["多元极限与连续（骨架）"],
-safen:"多元函数极限与连续性，数分多元部分标准内容。"},
-{no:"五",pts:15,stars:4,parts:[{ch:"ch6"}],skeleton:true,
-statement:String.raw`（3 小题 × 5 分）二阶偏微分方程的函数方程组：求通解 / 验证解 / 求表达式。<span class="caveat">公式缺失——仅考点骨架</span>`,
-analysis:"变量代换化简二阶 PDE（如 u=x+ay 型代换消去混合项），本质是链式法则的高阶使用。",
-solution:null,
-methods:["变量代换与二阶偏导方程（骨架）"],
-safen:"数分多元微分学的变量代换专题（裴礼文有整节同类题）。"},
-{no:"六",pts:15,stars:4,parts:[{ch:"ch6"}],skeleton:true,
-statement:String.raw`（15 分）二阶连续偏导函数的极值题。<span class="caveat">公式缺失——仅考点骨架</span>`,
-analysis:"与 2023–2024 年第三题、2024–2025 年第 8 题同类：驻点 + 二阶判别，可能含隐函数或约束。",
-solution:null,
-methods:["多元极值（骨架）"],
-safen:"多元极值，数分标准大题。"},
-{no:"七",pts:10,stars:4,parts:[{ch:"ch5"}],skeleton:true,
-statement:String.raw`（10 分）证明：曲线为直线的充要条件（切向方向恒定 / 曲率恒为零型）。<span class="caveat">公式缺失——仅考点骨架</span>`,
-analysis:"向量函数 r(t)：当 r′(t)≠0 时，曲线为直线 ⟺ r′(t) 方向恒定 ⟺ r′(t)×r″(t)≡0。",
-solution:null,
-methods:["向量函数与曲线（骨架）"],
-safen:"向量分析与曲线论入门，数分/高数向量代数与解析几何章节延伸。"}
+{no:"1",pts:15,stars:2,parts:[{label:"(1)",ch:"ch5"},{label:"(2)",ch:"ch5"},{label:"(3)",ch:"ch6"}],
+statement:String.raw`设三维空间中四点 \(A,B,C,D\) 所形成的三个向量
+\[\overrightarrow{AB}=(2,a,0),\qquad \overrightarrow{AC}=(0,-1,2),\qquad \overrightarrow{AD}=(2,b,1),\]
+其中 \(a>0,\ b\lt\frac12\)。已知 \(\overrightarrow{AB},\overrightarrow{AC}\) 作为相邻两边所成的平行四边形的面积为 \(2\sqrt6\)，\(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}\) 作为共顶点三条棱所成的平行六面体的体积为 \(2\)。
+(1) 求 \(a,b\) 的值；
+(2) 求平行于向量 \(\overrightarrow{AB},\overrightarrow{AD}\) 且过点 \((2,3,4)\) 的平面的方程；
+(3) 求函数 \(f(x,y,z)=x^2+y^2+z^2+xyz\) 在点 \((1,2,1)\) 的梯度，以及在该点沿 \(\overrightarrow{AB}\) 方向的方向导数。`,
+analysis:String.raw`三个几何量恰好定出参数：叉积的模＝平行四边形面积，混合积的绝对值＝平行六面体体积；(2) 平面平行于两个向量 ⟺ 法向量取它们的叉积，用点法式；(3) 方向导数＝梯度点乘单位方向向量——注意必须除以 \(|\overrightarrow{AB}|\)。`,
+solution:String.raw`(1) \(\overrightarrow{AB}\times\overrightarrow{AC}=(2a,-4,-2)\)，故
+\[|\overrightarrow{AB}\times\overrightarrow{AC}|=\sqrt{4a^2+16+4}=2\sqrt{a^2+5}=2\sqrt6\implies a^2=1.\]
+由 \(a>0\) 得 \(a=1\)。混合积
+\[\big|(\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD}\big|=\big|4a-4b-2\big|=2,\]
+代入 \(a=1\) 得 \(|2-4b|=2\)，即 \(b=0\) 或 \(b=1\)；由 \(b\lt\frac12\) 取 \(b=0\)。
+(2) 平面法向量
+\[\vec n=\overrightarrow{AB}\times\overrightarrow{AD}=(2,1,0)\times(2,0,1)=(1,-2,-2).\]
+由点法式（过点 \((2,3,4)\)）：\((x-2)-2(y-3)-2(z-4)=0\)，即
+\[x-2y-2z+12=0.\]
+(3) \(\nabla f=(2x+yz,\ 2y+xz,\ 2z+xy)\)，故 \(\nabla f(1,2,1)=(4,5,4)\)。又 \(a=1\) 时 \(\overrightarrow{AB}=(2,1,0)\)，\(|\overrightarrow{AB}|=\sqrt5\)，于是沿 \(\overrightarrow{AB}\) 方向的方向导数
+\[\frac{\partial f}{\partial\overrightarrow{AB}}\Big|_{(1,2,1)}=\frac{\nabla f\cdot\overrightarrow{AB}}{|\overrightarrow{AB}|}=\frac{4\cdot2+5\cdot1+4\cdot0}{\sqrt5}=\frac{13}{\sqrt5}=\frac{13\sqrt5}{5}.\]`,
+methods:["叉积的模＝平行四边形面积","混合积＝平行六面体体积","平面方程的点法式","梯度·单位向量＝方向导数"],
+safen:"向量叉积、混合积属高数（空间解析几何）特有内容，数学分析基本不涉及；梯度与方向导数对应数分下册多元函数微分学。"},
+{no:"2",pts:15,stars:4,parts:[{label:"(1)",ch:"ch4"},{label:"(2)",ch:"ch4"},{label:"(3)",ch:"ch4"}],
+statement:String.raw`设函数 \(f(x)\) 在闭区间 \([2,4]\) 上连续，在开区间 \((2,4)\) 上可导且导数大于 \(0\)，极限
+\[\lim_{x\to2}\frac{f(2x-2)}{x-2}\]
+存在。证明：
+(1) \(f(x)\) 在 \((2,4)\) 上取值大于 \(0\)；
+(2) 存在 \(\xi\in(2,4)\)，使得 \(\dfrac{6f(\xi)}{\xi}=\int_2^4f(x)\,\mathrm dx\)；
+(3) 对上述 \(\xi\in(2,4)\)，存在 \(\eta\in(2,4),\ \eta\ne\xi\)，使得
+\[6f'(\eta)=\frac{\xi}{\xi-2}\int_2^4 f(x)\,\mathrm dx.\]`,
+analysis:String.raw`(1) 极限存在逼出 \(f(2)=0\)，再由拉格朗日中值定理与 \(f'>0\) 得严格单调。(2) 全题题眼是识别常数 \(6=\int_2^4x\,\mathrm dx\)：反证「\(6f(x)\le Ix\) 处处成立」积分后得 \(I\lt I\) 的矛盾，从而存在突破点，再用辅助函数 \(G(x)=6f(x)-Ix\) 与介值定理。(3) 在 \([2,\xi]\) 上对 \(f\) 用拉格朗日中值定理，并把 (2) 的等式代入恰好凑出右端。`,
+solution:String.raw`(1) \(f\) 在 \([2,4]\) 上连续，故 \(f(2)\) 有定义。当 \(x\to2^+\) 时 \(2x-2\to2^+\)、\(x-2\to0^+\)。若 \(f(2)\ne0\)，则由连续性 \(f(2x-2)\to f(2)\ne0\)，而分母趋于 \(0^+\)，故 \(\big|f(2x-2)/(x-2)\big|\to+\infty\)，与极限存在（有限）矛盾。所以 \(f(2)=0\)。
+对任意 \(x\in(2,4)\)，\(f\) 在 \([2,x]\) 上连续、在 \((2,x)\) 内可导，由拉格朗日中值定理，存在 \(c\in(2,x)\) 使
+\[f(x)-f(2)=f'(c)(x-2).\]
+右端严格大于 \(0\)（\(f'>0\)，\(x-2>0\)），故 \(f(x)>0\)。
+(2) 记 \(I=\int_2^4f(x)\mathrm dx\)。由 (1)，\(f\) 在 \((2,4)\) 内恒正且连续，故 \(I>0\)。
+<strong>关键：\(6=\int_2^4x\,\mathrm dx\)</strong>。反证：设对一切 \(x\in[2,4]\) 都有 \(6f(x)\le Ix\)。则
+\[I=\int_2^4f(x)\mathrm dx\le\frac I6\int_2^4x\,\mathrm dx=I.\]
+但 \(f(2)=0\lt\frac I6\cdot2\)，由连续性，在 \(x=2\) 右侧某个小区间上 \(6f(x)\lt Ix\) 严格成立，于是上式中至少有一段严格不等号，得 \(I\lt I\)，矛盾。故存在 \(\xi_0\in(2,4]\) 使 \(6f(\xi_0)\gt I\xi_0\)。
+令 \(G(x)=6f(x)-Ix\)，则 \(G\) 在 \([2,4]\) 上连续，\(G(2)=6f(2)-2I=-2I\lt0\)，而 \(G(\xi_0)>0\)。由介值定理，存在 \(\xi\in(2,\xi_0)\subset(2,4)\) 使 \(G(\xi)=0\)，即
+\[\frac{6f(\xi)}{\xi}=I=\int_2^4f(x)\mathrm dx.\]
+(3) \(f\) 在 \([2,\xi]\) 上连续、\((2,\xi)\) 内可导，由拉格朗日中值定理，存在 \(\eta\in(2,\xi)\) 使
+\[f(\xi)-f(2)=f'(\eta)(\xi-2).\]
+由 \(f(2)=0\) 得 \(f(\xi)=f'(\eta)(\xi-2)\)。结合 (2)：
+\[6f'(\eta)=\frac{6f(\xi)}{\xi-2}=\frac{\xi}{\xi-2}\cdot\frac{6f(\xi)}{\xi}=\frac{\xi}{\xi-2}\int_2^4f(x)\mathrm dx.\]
+由 \(\eta\in(2,\xi)\) 知 \(\eta\ne\xi\)。\(\blacksquare\)`,
+methods:["由「极限存在」逼出 f(2)=0","识别常数 6=∫₂⁴x dx 的反证法","辅助函数 G(x)=6f(x)−Ix 与介值定理","在 [2,ξ] 上用拉格朗日中值定理"],
+safen:"「存在 ξ」型构造题是数分一元微分学的核心题型（中值定理+介值定理组合拳，谢惠民、裴礼文中值定理部分均有大量同型题）。"},
+{no:"3",pts:15,stars:3,parts:[{label:"(1)",ch:"ch4"},{label:"(2)",ch:"ch4"}],
+statement:String.raw`解答下列各题：
+(1) 写出 \(f(x)=\ln(1+x)\) 在 \(x=0\) 处的 \(n\) 阶带佩亚诺（Peano）余项的泰勒公式；
+(2) 计算极限
+\[I=\lim_{x\to0}\frac{2(1+x)^{1/x}+e(x-2)}{x^2}.\]`,
+analysis:String.raw`(2) 是 2023–2024 年一、1.1 的加强版：把 \((1+x)^{1/x}=e^{\ln(1+x)/x}\) 展开到二阶，常数项 \(2e\) 与一次项 \(-ex\) 恰好被 \(e(x-2)\) 全部抵消，极限由残余的 \(x^2\) 项给出——系数 \(\frac{11}{24}=\frac13+\frac18\) 中的 \(\frac18\) 来自 \(e^u\) 展开的平方项，漏掉它是本题最典型的失分点。`,
+solution:String.raw`(1)
+\[\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots+(-1)^{n-1}\frac{x^n}{n}+o(x^n)\qquad(x\to0).\]
+(2) 答案：\(\dfrac{11e}{12}\)。
+\[\frac{\ln(1+x)}{x}=1-\frac x2+\frac{x^2}3+o(x^2),\]
+\[(1+x)^{1/x}=e\cdot\exp\Big(-\frac x2+\frac{x^2}3+o(x^2)\Big)=e\Big(1-\frac x2+\frac{x^2}3+\frac{x^2}8+o(x^2)\Big)=e\Big(1-\frac x2+\frac{11x^2}{24}+o(x^2)\Big).\]
+于是
+\[2(1+x)^{1/x}+e(x-2)=\Big(2e-ex+\frac{11e}{12}x^2\Big)+\big(ex-2e\big)+o(x^2)=\frac{11e}{12}x^2+o(x^2),\]
+故 \(I=\dfrac{11e}{12}\)。`,
+methods:["幂指型 e 化：a^b=e^{b ln a}","展开到抵消后剩余的最低阶","e^u 展开的平方项贡献（勿漏）"],
+safen:"泰勒展开求极限是数分的招牌技巧（伍胜健第一册泰勒公式一节；谢惠民、裴礼文均以此为重头内容）。"},
+{no:"4",pts:15,stars:4,parts:[{label:"(1)",ch:"ch6"},{label:"(2)",ch:"ch6"}],
+statement:String.raw`设二元函数 \(f(x,y)\) 有连续偏导数，\(f(1,2)=0\)，\(\dfrac{\partial f(x,y)}{\partial x}\Big|_{(1,2)}=5\)，且对任意实数 \(t\) 都满足
+\[f(tx,ty)=t^2f(x,y).\]
+(1) 计算 \(\dfrac{\partial f(x,y)}{\partial y}\Big|_{(1,2)}\)；
+(2) 计算
+\[\lim_{x\to0}\frac1x\int_0^x\Big\{1+f\big(2t-2\sin t+1,\ \sqrt[3]{1+t^3}+1\big)\Big\}^{\frac{1}{\ln(1+t^3)}}\mathrm dt.\]`,
+analysis:String.raw`(1) 二次齐次条件对 \(t\) 求导并取 \(t=1\)，得欧拉恒等式 \(xf_x+yf_y=2f\)，一步算出 \(f_y\)。(2) 三步走：小量分析——\(2t-2\sin t\) 与 \(\sqrt[3]{1+t^3}-1\) 的首项都是 \(\frac{t^3}3\)；把 \(f\) 在 \((1,2)\) 处线性化得 \(f\approx\frac{5t^3}6\)；再用 \((1+u)^{1/v}\to e^{u/v}\)（\(v=\ln(1+t^3)\sim t^3\)），被积函数趋于 \(e^{5/6}\)。出题人把「多元线性化」喂进「一元 e 型极限」，两章知识一题串起。`,
+solution:String.raw`(1) 对恒等式 \(f(tx,ty)=t^2f(x,y)\) 两边关于 \(t\) 求导：
+\[x f_x(tx,ty)+y f_y(tx,ty)=2t f(x,y).\]
+取 \(t=1\)，得欧拉恒等式 \(x f_x(x,y)+y f_y(x,y)=2f(x,y)\)。代入 \((x,y)=(1,2)\)：
+\[1\cdot5+2\cdot f_y(1,2)=2f(1,2)=0\implies f_y(1,2)=-\frac52.\]
+(2) 答案：\(e^{5/6}\)。
+<strong>第一步（小量分析）</strong>：\(t\to0\) 时
+\[2t-2\sin t=2(t-\sin t)=\frac{t^3}{3}+O(t^5),\qquad \sqrt[3]{1+t^3}=1+\frac{t^3}3+O(t^6),\]
+故 \(f\) 的自变量为 \(\big(1+\frac{t^3}3+o(t^3),\ 2+\frac{t^3}3+o(t^3)\big)\)。
+<strong>第二步（线性化）</strong>：由 \(f(1,2)=0\) 及偏导数连续（一阶泰勒）：
+\[f\Big(1+\frac{t^3}3+o(t^3),\ 2+\frac{t^3}3+o(t^3)\Big)=5\cdot\frac{t^3}3+\Big(-\frac52\Big)\cdot\frac{t^3}3+o(t^3)=\frac{5t^3}6+o(t^3).\]
+<strong>第三步（e 型极限）</strong>：记 \(u(t)=\frac{5t^3}6+o(t^3)\)，\(v(t)=\ln(1+t^3)\sim t^3\)。被积函数
+\[\big(1+u(t)\big)^{1/v(t)},\qquad \frac{\ln\big(1+u(t)\big)}{v(t)}=\frac{u(t)+o\big(u(t)\big)}{v(t)}\to\frac{5/6}{1}=\frac56\ (t\to0),\]
+故被积函数 \(\to e^{5/6}\)，即在 \(0\) 附近它等于 \(e^{5/6}+o(1)\)。于是
+\[\lim_{x\to0}\frac1x\int_0^x\big(e^{5/6}+o(1)\big)\mathrm dt=e^{5/6}.\qquad\blacksquare\]
+（\(x\to0^-\) 时同理：被积函数在 \(t<0\) 侧同样趋于 \(e^{5/6}\)。）`,
+methods:["齐次函数的欧拉恒等式（对 t 求导取 t=1）","多元函数在一点的一阶线性近似","(1+u)^(1/v)→e^(u/v)（v∼t³）","变上限积分除以 x"],
+safen:"欧拉公式与线性化是数分下册多元微分学内容；(1+u) 型幂指极限是数分上册经典（与 2023–2024 年一、1.1 同源）。"},
+{no:"5",pts:15,stars:3,parts:[{label:"(1)",ch:"ch6"},{label:"(2)",ch:"ch6"},{label:"(3)",ch:"ch6"}],
+statement:String.raw`设 \(D=(0,+\infty)\times(-\infty,+\infty)\)。
+(1) 若定义在 \(D\) 上的二元函数 \(u=u(x,y)\) 具有连续的二阶偏导数且满足
+\[\frac{\partial^2u}{\partial x\partial y}=0,\qquad (x,y)\in D,\]
+证明：\(u(x,y)=f(x)+g(y),\ (x,y)\in D\)，其中 \(f(x),g(y)\) 是二阶连续可导的函数。
+(2) 若定义在区域 \(D\) 上的二元正值函数 \(u=u(x,y)\) 具有连续的二阶偏导数且满足
+\[u\frac{\partial^2u}{\partial x\partial y}=\frac{\partial u}{\partial x}\frac{\partial u}{\partial y},\qquad (x,y)\in D,\]
+验证 \(z=\ln u(x,y)\) 满足 \(\dfrac{\partial^2z}{\partial x\partial y}=0,\ (x,y)\in D\)。
+(3) 设二元正值函数 \(u=u(x,y)\) 具有连续的二阶偏导数且满足
+\[\begin{cases}u\dfrac{\partial^2u}{\partial x\partial y}=\dfrac{\partial u}{\partial x}\dfrac{\partial u}{\partial y},&(x,y)\in D,\\[4pt]u(x,0)=xe^{-\frac{x^2}{2}},&x\in(0,+\infty),\\[4pt]u(1,y)=e^{-\frac{1+y^2}{2}},&y\in(-\infty,+\infty),\end{cases}\]
+试给出 \(u(x,y)\) 的表达式。`,
+analysis:String.raw`(1) 混合偏导恒为零 ⟺ \(u_x\) 不随 \(y\) 变：用 \((x,0)\) 线上的 \(u_x\) 造原函数 \(F\)，则 \(u-F\) 与 \(x\) 无关。(2) 纯商法则验证。(3) 是前两问的落地：对数变换后 \(z=\varphi(x)+\psi(y)\)，两条边界线 \(y=0\)（横线）与 \(x=1\)（竖线）恰好相交，用叠加公式 \(z(x,y)=z(x,0)+z(1,y)-z(1,0)\) 一步定解。`,
+solution:String.raw`(1) 由 \(\dfrac{\partial^2u}{\partial x\partial y}\equiv0\)：对每个固定的 \(x>0\)，函数 \(y\mapsto\dfrac{\partial u}{\partial x}(x,y)\) 的导数恒为零，故它与 \(y\) 无关：
+\[\frac{\partial u}{\partial x}(x,y)=\frac{\partial u}{\partial x}(x,0),\qquad\forall (x,y)\in D.\]
+令 \(F(x)=\displaystyle\int_1^x\frac{\partial u}{\partial s}(s,0)\,\mathrm ds\)。则
+\[\frac{\partial}{\partial x}\big[u(x,y)-F(x)\big]=\frac{\partial u}{\partial x}(x,y)-\frac{\partial u}{\partial x}(x,0)=0,\]
+故 \(u(x,y)-F(x)\) 与 \(x\) 无关（\(D\) 关于 \(x\) 是区间），即存在 \(G(y)\) 使 \(u(x,y)=F(x)+G(y)\)。取 \(G(y)=u(1,y)-F(1)\)。\(F,G\) 均二阶连续可导：\(F''(x)=\dfrac{\partial^2u}{\partial x^2}(x,0)\)，\(G''(y)=\dfrac{\partial^2u}{\partial y^2}(1,y)\) 都连续。
+(2) \(z_x=\dfrac{u_x}{u}\)，于是
+\[z_{xy}=\frac{\partial}{\partial y}\Big(\frac{u_x}{u}\Big)=\frac{u_{xy}\,u-u_xu_y}{u^2}=\frac{u\,u_{xy}-u_xu_y}{u^2}=0,\]
+末一步用了条件 \(u\,u_{xy}=u_xu_y\)。得证。
+(3) 由 (2)，\(z=\ln u\) 满足 \(z_{xy}=0\)；由 (1)，\(z(x,y)=\varphi(x)+\psi(y)\)。边界条件取对数：
+\[z(x,0)=\ln x-\frac{x^2}2\ (x>0),\qquad z(1,y)=-\frac{1+y^2}2\ (y\in\mathbb R).\]
+由 \(z=\varphi+\psi\) 得叠加公式（两条边界线在 \((1,0)\) 相交，\(\varphi,\psi\) 的待定常数互相抵消）：
+\[z(x,y)=z(x,0)+z(1,y)-z(1,0)=\Big(\ln x-\frac{x^2}2\Big)-\frac{1+y^2}2-\Big(-\frac12\Big)=\ln x-\frac{x^2+y^2}2.\]
+故
+\[u(x,y)=e^{z}=x\,e^{-\frac{x^2+y^2}{2}}.\]
+验证：\(u(x,0)=xe^{-x^2/2}\)，\(u(1,y)=e^{-(1+y^2)/2}\)，均与边界条件吻合；由 (2)，它满足原方程（直接求导也可验证 \(u\,u_{xy}=u_xu_y\) 成立）。\(\blacksquare\)`,
+methods:["u_xy=0 ⟺ 变量可分离 u=f(x)+g(y)","对数变换消去乘性结构 u·u_xy=u_x·u_y","两条相交边界线定解（叠加公式）"],
+safen:"这是波动方程 d'Alembert 解法的「两条特征线定解」有限版（z(x,y)=z(x,0)+z(1,y)−z(1,0)）；数分下册偏导数计算与偏微分方程入门习题（裴礼文有 u_xy=0 通解与定解的同型题）。"},
+{no:"6",pts:15,stars:3,parts:[{ch:"ch6"}],
+statement:String.raw`设 \(f(x,y)\) 具有二阶连续偏导数，且
+\[f(x,y)=1-x-y+o\big(\sqrt{(x-1)^2+y^2}\big),\qquad (x,y)\to(1,0),\]
+记 \(g(x,y)=f(e^{xy},\,x^2+y^2)\)。请证明：\(g(x,y)\) 在 \((0,0)\) 处取到极值，计算这个极值并判断是极大值还是极小值。`,
+analysis:String.raw`渐近条件只给了 \(f\) 在 \((1,0)\) 的一阶信息，而复合的自变量增量 \(e^{xy}-1\sim xy\) 与 \(x^2+y^2=\rho^2\) 都是二阶小量，于是余项 \(o(\text{距离})\) 精度恰为 \(o(\rho^2)\)，与二次项同级可用。展开后核心是正定二次型 \(x^2+xy+y^2=\frac12\rho^2+\frac12(x+y)^2\)。`,
+solution:String.raw`记 \(\rho^2=x^2+y^2\)。当 \((x,y)\to(0,0)\)：
+\[e^{xy}-1=xy+O(x^2y^2)=xy+o(\rho^2),\qquad x^2+y^2=\rho^2,\]
+且由 \(|xy|\le\frac{\rho^2}2\)，复合点 \((e^{xy},\rho^2)\) 到 \((1,0)\) 的距离
+\[\sqrt{(e^{xy}-1)^2+\rho^4}=O(\rho^2).\]
+故渐近条件中的余项为 \(o(\rho^2)\)（自变量以 \(O(\rho^2)\) 量级趋于 \((1,0)\)）：
+\[g(x,y)=f(e^{xy},\rho^2)=1-e^{xy}-\rho^2+o(\rho^2)=-xy-\rho^2+o(\rho^2).\]
+而
+\[xy+x^2+y^2=\frac12(x^2+y^2)+\frac12(x+y)^2\ge\frac12\rho^2,\]
+故 \(g(x,y)\le-\frac12\rho^2+o(\rho^2)\)。取 \(\delta>0\) 使当 \(0\lt\rho\lt\delta\) 时 \(|o(\rho^2)|\lt\frac14\rho^2\)，则
+\[g(x,y)\le-\frac12\rho^2+\frac14\rho^2=-\frac14\rho^2\lt0.\]
+另一方面，\(g(0,0)=f(1,0)=0\)。故在 \((0,0)\) 的某个去心邻域内恒有 \(g(x,y)\lt g(0,0)\)：\(g\) 在 \((0,0)\) 取<strong>严格极大值 \(0\)</strong>。\(\blacksquare\)`,
+methods:["复合展开与阶数比较（o(ρ²) 精度管理）","二次型正定性判极值（配平方）"],
+safen:"条件只给到一阶展开时，靠复合结构把精度抬到二阶再判极值——数分下册多元极值与二元泰勒的标准考法。"},
+{no:"7",pts:10,stars:4,parts:[{ch:"ch6"}],
+statement:String.raw`设定义域为 \(\mathbb{R}^2\)、值域为区间 \(I\) 的二元函数 \(f(x,y)\) 具有二阶连续偏导数且处处 \(\dfrac{\partial f(x,y)}{\partial y}\ne0\)。证明：对任意实数 \(C\in I\)，曲线 \(f(x,y)=C\) 为直线的充分必要条件是
+\[\Big(\frac{\partial f}{\partial y}\Big)^2\frac{\partial^2 f}{\partial x^2}-2\frac{\partial f}{\partial x}\frac{\partial f}{\partial y}\frac{\partial^2 f}{\partial x\partial y}+\Big(\frac{\partial f}{\partial x}\Big)^2\frac{\partial^2 f}{\partial y^2}=0.\]`,
+analysis:String.raw`本质是隐函数求导两次：\(f_y\ne0\) 保证水平曲线局部是图像 \(y=\varphi(x)\)，而 \(\varphi''=-E/f_y^3\)（\(E\) 即所给三项式）。「是直线」⟺ \(\varphi''\equiv0\) ⟺ \(E\equiv0\)。必要性方向对 \(f(x,ax+b)\equiv C\) 求两次导即可；充分性方向还需说明水平曲线整体恰是一条直线（用竖直切片至多一交点 + 水平曲线是闭集，排除多分支与线段情形）。`,
+solution:String.raw`记
+\[E=\Big(\frac{\partial f}{\partial y}\Big)^2\frac{\partial^2 f}{\partial x^2}-2\frac{\partial f}{\partial x}\frac{\partial f}{\partial y}\frac{\partial^2 f}{\partial x\partial y}+\Big(\frac{\partial f}{\partial x}\Big)^2\frac{\partial^2 f}{\partial y^2},\qquad \Gamma_C=\{(x,y):f(x,y)=C\}.\]
+所证即：\(\Gamma_C\) 是直线 ⟺ \(E\) 在 \(\Gamma_C\) 上恒为零。
+<strong>预备（水平曲线是图像）</strong>：\(f_y\) 连续且处处非零，而 \(\mathbb R^2\) 连通，故 \(f_y\) 不变号；不妨设 \(f_y\gt0\)。于是对每个固定 \(x\)，\(y\mapsto f(x,y)\) 严格增，每条竖直线与 \(\Gamma_C\) 至多交一点；特别地 \(\Gamma_C\) 不含竖直线段。
+<strong>核心计算</strong>：在 \(\Gamma_C\) 上任一点，由隐函数定理，局部存在 \(C^2\) 函数 \(y=\varphi(x)\) 使 \(f(x,\varphi(x))\equiv C\)，对 \(x\) 求导：
+\[\varphi'=-\frac{f_x}{f_y}.\]
+再求导一次（\(f_x,f_y\) 均在 \((x,\varphi(x))\) 处取值，用链式法则）：
+\[\varphi''=-\frac{(f_{xx}+f_{xy}\varphi')f_y-f_x(f_{xy}+f_{yy}\varphi')}{f_y^2},\]
+代入 \(\varphi'=-f_x/f_y\) 化简得
+\[\varphi''=-\frac{E}{f_y^3}\qquad(\text{沿}\ \Gamma_C\ \text{取值}).\]
+（验证：取 \(f=y-h(x)\)，则 \(E=-h''\)，而 \(\varphi''=h''\)，恰好相差符号因子 \(f_y^3=1\)。）
+<strong>必要性</strong>：设 \(\Gamma_C\) 是直线。由预备它不竖直，可写为 \(y=ax+b\)，且对一切 \(x\) 有 \(f(x,ax+b)\equiv C\)。对 \(x\) 求导两次：
+\[f_x+af_y=0,\qquad f_{xx}+2af_{xy}+a^2f_{yy}=0.\]
+由第一式 \(af_y=-f_x\)，于是
+\[E=f_y^2 f_{xx}+2(af_y)f_yf_{xy}+(af_y)^2f_{yy}=f_y^2\big(f_{xx}+2af_{xy}+a^2f_{yy}\big)=0.\]
+故 \(E\) 在 \(\Gamma_C\) 上恒为零。
+<strong>充分性</strong>：设 \(E\) 在 \(\Gamma_C\) 上恒为零，则沿曲线 \(\varphi''\equiv0\)，故 \(\Gamma_C\) 的每个连通分支是某条直线 \(y=ax+b\) 的图像部分。再证整体性：
+(i) \(\Gamma_C=f^{-1}(C)\) 是闭集。若某分支的 \(x\)-投影是有限区间 \((\alpha,\beta)\)，则 \(x\to\beta^{-}\) 时分支上的点趋于有限点 \((\beta,\,a\beta+b)\)，它属于闭集 \(\Gamma_C\)，于是 \(\beta\) 仍在投影内，与 \(\beta\) 是投影区间的端点矛盾。故每个分支的投影没有有限端点，即每个分支是整条直线；
+(ii) 若 \(\Gamma_C\) 有两个不同分支，它们是不交的两条非竖直直线：若不平行则必相交，过交点邻近的竖直线与两分支各交一点；若平行，任一竖直线也与两分支各交一点。两种情形都与「每条竖直线至多交 \(\Gamma_C\) 一点」矛盾。故 \(\Gamma_C\) 只有一个分支，是整条直线 \(y=ax+b\)。\(\blacksquare\)
+（注：由于 \(C\) 取遍 \(I\) 时水平曲线铺满 \(\mathbb R^2\)，「对一切 \(C\in I\)，\(\Gamma_C\) 都是直线」等价于 \(E\) 在 \(\mathbb R^2\) 上恒为零。）`,
+methods:["隐函数定理 + 两次隐函数求导","恒等式 φ″=−E/f_y³（曲率为零判据）","水平曲线=整条直线的整体性论证（切片单调+闭性）"],
+safen:"「水平曲线为直线 ⟺ 该三项式为零」是数学分析隐函数定理及其应用部分的经典习题，本质是曲线曲率恒为零。"}
 ]},
 ]};
 
@@ -594,12 +712,8 @@ function card(p){
   const head=`<div class="phead"><span class="pno">${title}</span>
     ${p.pts!=null?`<span class="ppts">${p.pts} 分</span>`:""}
     <span class="stars" title="难度 ${p.stars}/5">${starsHTML(p.stars)}</span></div>`;
-  let body=`<div class="stmt">${p.statement}</div>`;
-  if(p.skeleton){
-    body+=`<div class="caveat">解答暂缺：本卷仅存考点骨架（见年份说明），上方「思路」为按考点给出的复习定位。</div>
-    ${p.analysis?`<div class="solbox show"><h4>思路定位</h4><div>${p.analysis}</div></div>`:""}`;
-  }else{
-    body+=`<button class="sol">展开思路与解答 ▾</button>
+  let body=`<div class="stmt">${p.statement}</div>
+    <button class="sol">展开思路与解答 ▾</button>
     <div class="solbox">
       ${p.analysis?`<h4>思路</h4><div>${p.analysis}</div>`:""}
       <h4>详细解答</h4><div>${p.solution}</div>
@@ -607,8 +721,7 @@ function card(p){
       ${p.safen?`<h4>与数学分析的对应</h4><div class="footnote">${p.safen}</div>`:""}
       <h4>教材章节</h4><div>${chs.map(c=>`<span class="badge g">${c}</span>`).join("")}</div>
     </div>`;
-  }
-  d.innerHTML=head+`<div>${chs.map(c=>`<span class="badge">${c}</span>`).join("")}${p.skeleton?`<span class="badge y">骨架</span>`:""}</div>`+body;
+  d.innerHTML=head+`<div>${chs.map(c=>`<span class="badge">${c}</span>`).join("")}</div>`+body;
   const btn=d.querySelector("button.sol");
   if(btn){const box=d.querySelector(".solbox");
     btn.onclick=()=>{const open=btn.classList.toggle("open");box.classList.toggle("show",open);
