@@ -84,6 +84,19 @@ footer{margin-top:40px;font-size:12.5px;color:var(--muted);text-align:center}
 .advice-grid li{margin-bottom:9px}
 .advice-grid li b{color:var(--brand)}
 .advice-grid .pct{color:#b45309;font-weight:700}
+.progress{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.progress .plabel{white-space:nowrap}
+.progress .plabel b{color:var(--brand)}
+.progress .ptrack{flex:1;min-width:110px;background:#eef1f5;border-radius:6px;height:12px;overflow:hidden}
+.progress .pfill{height:100%;background:linear-gradient(90deg,#15803d,#22c55e);border-radius:6px;transition:width .2s}
+.progress .ckclear{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:4px 12px;font-size:12.5px;cursor:pointer;color:#334155}
+.progress .ckclear:hover{color:var(--brand);border-color:var(--brand)}
+button.check{margin-left:auto;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:12.5px;cursor:pointer;color:#334155;transition:.15s;flex-shrink:0}
+button.check:hover{border-color:#15803d;color:#15803d}
+button.check.on{background:#15803d;border-color:#15803d;color:#fff}
+button.excheck{font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--muted);font-weight:400;flex-shrink:0;white-space:nowrap;transition:.15s}
+button.excheck:hover{border-color:#15803d;color:#15803d}
+button.excheck.on{background:#15803d;border-color:#15803d;color:#fff}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 </style>
 </head>
@@ -107,6 +120,7 @@ footer{margin-top:40px;font-size:12.5px;color:var(--muted);text-align:center}
 <div class="chips" id="stChips"></div>
 </div>
 
+<div class="progress" id="progress"></div>
 <section class="stats" id="stats"></section>
 <h2 class="sec">试题与解答</h2>
 <div id="problems"></div>
@@ -709,6 +723,29 @@ const stChips=document.getElementById("stChips");
   stChips.appendChild(b);
 });
 
+/* 打卡记录（localStorage 持久化） */
+let CK={};
+try{CK=JSON.parse(localStorage.getItem("pkuGaoshuCheck")||"{}")||{}}catch(_){CK={}}
+function renderProgress(){
+  let pc=0,pt=0,ec=0,et=0;
+  years.forEach(y=>y.problems.forEach(p=>{
+    pt++;const pid=pidOf(y,p);
+    if(CK["p_"+pid])pc++;
+    (p.methods||[]).forEach((m,mi)=>{et++;if(CK["m_"+mrowId(pid,mi)])ec++;});
+  }));
+  document.getElementById("progress").innerHTML=
+    `<span class="plabel"><b>打卡进度</b></span>
+     <span class="plabel">题目 <b>${pc}/${pt}</b></span>
+     <div class="ptrack"><div class="pfill" style="width:${pt?Math.round(100*pc/pt):0}%"></div></div>
+     <span class="plabel">例题 <b>${ec}/${et}</b></span>
+     <div class="ptrack"><div class="pfill" style="width:${et?Math.round(100*ec/et):0}%"></div></div>
+     <button class="ckclear" type="button">清空打卡</button>`;
+  document.querySelector("#progress .ckclear").onclick=()=>{
+    if(confirm("确定清空全部打卡记录吗？")){CK={};try{localStorage.removeItem("pkuGaoshuCheck")}catch(_){}
+      renderProblems();}
+  };
+}
+
 /* stats */
 function renderStats(){
   const cnt={ch1:0,ch2:0,ch3:0,ch4:0,ch5:0,ch6:0},sc={};
@@ -749,6 +786,7 @@ function renderProblems(){
     if(y.note){const n=document.createElement("div");n.className="caveat";n.textContent=y.note;probsEl.appendChild(n);}
     vis.forEach(p=>probsEl.appendChild(card(y,p)));
   });
+  renderProgress();
   if(window.renderMathInElement)renderMathInElement(probsEl,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
 }
 function card(y,p){
@@ -756,10 +794,12 @@ function card(y,p){
   const chs=[...new Set(p.parts.map(pt=>CH[pt.ch]))];
   const sp=p.no.indexOf(" ");
   const title=sp>0?`第${p.no.slice(0,sp)}题 · ${p.no.slice(sp+1)}`:`第 ${p.no} 题`;
+  const pid=pidOf(y,p);
+  const ckOn=!!CK["p_"+pid];
   const head=`<div class="phead"><span class="pno">${title}</span>
     ${p.pts!=null?`<span class="ppts">${p.pts} 分</span>`:""}
-    <span class="stars" title="难度 ${p.stars}/5">${starsHTML(p.stars)}</span></div>`;
-  const pid=pidOf(y,p);
+    <span class="stars" title="难度 ${p.stars}/5">${starsHTML(p.stars)}</span>
+    <button class="check${ckOn?" on":""}" data-k="p_${pid}" type="button">${ckOn?"✓ 已打卡":"打卡"}</button></div>`;
   let body=`<div class="stmt">${p.statement}</div>
     <button class="sol">展开思路与解答 ▾</button>
     <div class="solbox">
@@ -767,7 +807,7 @@ function card(y,p){
       <h4>详细解答</h4><div>${p.solution}</div>
       ${p.methods?`<h4>方法与思路总结</h4><div class="methods">${p.methods.map((m,mi)=>{
         const mid=mrowId(pid,mi);
-        return `<div class="mrow" id="${mid}"><div class="mhead"><span class="chev">▶</span><span>${m.n}</span><button class="jump" type="button">↩ 关联原题</button></div><div class="mbody"><span class="mlabel">方法讲解</span><div>${m.d}</div><span class="mlabel">例题</span><div>${m.q}</div><span class="mlabel">例题简解</span><div>${m.a}</div></div></div>`;}).join("")}</div>`:""}
+        return `<div class="mrow" id="${mid}"><div class="mhead"><span class="chev">▶</span><span>${m.n}</span><button class="excheck${CK["m_"+mid]?" on":""}" data-k="m_${mid}" type="button">${CK["m_"+mid]?"✓ 例题已做":"例题打卡"}</button><button class="jump" type="button">↩ 关联原题</button></div><div class="mbody"><span class="mlabel">方法讲解</span><div>${m.d}</div><span class="mlabel">例题</span><div>${m.q}</div><span class="mlabel">例题简解</span><div>${m.a}</div></div></div>`;}).join("")}</div>`:""}
       ${p.safen?`<h4>与数学分析的对应</h4><div class="footnote">${p.safen}</div>`:""}
       <h4>教材章节</h4><div>${chs.map(c=>`<span class="badge g">${c}</span>`).join("")}</div>
     </div>`;
@@ -778,10 +818,19 @@ function card(y,p){
       btn.textContent=open?"收起解答 ▴":"展开思路与解答 ▾";};}
   d.querySelectorAll(".mrow").forEach(row=>{
     row.querySelector(".mhead").addEventListener("click",e=>{
-      if(e.target.closest(".jump"))return;
+      if(e.target.closest("button"))return;
       row.classList.toggle("open");
     });
   });
+  d.querySelectorAll("button.check,button.excheck").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const k=b.dataset.k,on=!CK[k];
+    if(on)CK[k]=1;else delete CK[k];
+    try{localStorage.setItem("pkuGaoshuCheck",JSON.stringify(CK))}catch(_){}
+    b.classList.toggle("on",on);
+    b.textContent=b.classList.contains("check")?(on?"✓ 已打卡":"打卡"):(on?"✓ 例题已做":"例题打卡");
+    renderProgress();
+  }));
   d.querySelectorAll(".jump").forEach(j=>j.addEventListener("click",e=>{
     e.stopPropagation();
     const stmt=d.querySelector(".stmt");
