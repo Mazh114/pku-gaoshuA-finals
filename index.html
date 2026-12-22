@@ -730,16 +730,29 @@ const stChips=document.getElementById("stChips");
 let CK={};
 try{CK=JSON.parse(localStorage.getItem("pkuGaoshuCheck")||"{}")||{}}catch(_){CK={}}
 function renderProgress(){
-  let pc=0,pt=0,ec=0,et=0;
-  years.forEach(y=>y.problems.forEach(p=>{
-    pt++;const pid=pidOf(y,p);
-    if(CK["p_"+pid])pc++;
-    (p.methods||[]).forEach((m,mi)=>{et++;if(CK["m_"+mrowId(pid,mi)])ec++;});
-  }));
+  let pc=0,pt=0,ec=0,et=0,sets=0;
+  const inYear=curYear!=="all";
+  years.forEach(y=>{
+    if(inYear&&curYear!==y.id)return;
+    let any=false;
+    y.problems.forEach(p=>{
+      pt++;
+      const pid=pidOf(y,p);
+      if(CK["p_"+pid]){pc++;any=true;}
+      (p.methods||[]).forEach((m,mi)=>{et++;if(CK["m_"+mrowId(pid,mi)])ec++;});
+    });
+    if(any)sets++;
+  });
+  const firstLabel=inYear
+    ?`<span class="plabel">题目 <b>${pc}/${pt}</b></span>
+      <div class="ptrack"><div class="pfill" style="width:${pt?Math.round(100*pc/pt):0}%"></div></div>`
+    :`<span class="plabel" title="该年真题内已有至少一题打卡即计入">已打卡 <b>${sets}/${years.length}</b> 套</span>
+      <div class="ptrack"><div class="pfill" style="width:${years.length?Math.round(100*sets/years.length):0}%"></div></div>
+      <span class="plabel">题目 <b>${pc}/${pt}</b></span>
+      <div class="ptrack"><div class="pfill" style="width:${pt?Math.round(100*pc/pt):0}%"></div></div>`;
   document.getElementById("progress").innerHTML=
     `<span class="plabel"><b>打卡进度</b></span>
-     <span class="plabel">题目 <b>${pc}/${pt}</b></span>
-     <div class="ptrack"><div class="pfill" style="width:${pt?Math.round(100*pc/pt):0}%"></div></div>
+     ${firstLabel}
      <span class="plabel">例题 <b>${ec}/${et}</b></span>
      <div class="ptrack"><div class="pfill" style="width:${et?Math.round(100*ec/et):0}%"></div></div>
      <button class="ckclear" type="button">清空打卡</button>`;
